@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="AgendaBoaAPK.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:AgendaBoaAPK"
+    xmlns:views="clr-namespace:AgendaBoaAPK.Views"
+    Shell.BackgroundColor="#F6F6F8"
+    Title="AgendaBoaAPK">
+
+    <TabBar >
+        <Tab Title="Início" Icon="ic_home.png">
+            <ShellContent
+                Title="Início"
+                ContentTemplate="{DataTemplate views:HomePage}"
+                Route="MainPage" />
+        </Tab>
+
+        <Tab Title="Pedidos" Icon="ic_pedidos.png">
+            <ShellContent
+                Title="Pedidos"
+                ContentTemplate="{DataTemplate views:PedidosPage}"
+                Route="PedidosPage" />
+        </Tab>
+
+        <Tab Title="Agenda" Icon="ic_agenda.png">
+            <ShellContent
+                Title="Agenda"
+                ContentTemplate="{DataTemplate views:AgendaPage}"
+                Route="AgendaPage" />
+        </Tab>
+
+        <Tab Title="Financeiro" Icon="ic_financeiro.png">
+            <ShellContent
+                Title="Financeiro"
+                ContentTemplate="{DataTemplate views:FinanceiroPage}"
+                Route="FinanceiroPage" />
+        </Tab>
+
+        <Tab Title="Clientes" Icon="ic_clientes.png">
+            <ShellContent
+                Title="Clientes"
+                ContentTemplate="{DataTemplate views:ClientesPage}"
+                Route="ClientesPage" />
+        </Tab>
+
+        <Tab Title="Peças" Icon="ic_box.png">
+            <ShellContent
+                Title="Peças"
+                ContentTemplate="{DataTemplate views:PecasPage}"
+                Route="PecasPage" />
+        </Tab>
+
+        <Tab Title="Serviços" Icon="ic_servicos.png">
+            <ShellContent
+                Title="Serviços"
+                ContentTemplate="{DataTemplate views:ServicosPage}"
+                Route="ServicosPage" />
+        </Tab>
+    </TabBar>
+
+</Shell>
