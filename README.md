@@ -79,6 +79,6 @@ Desenvolvido por **Kaick** 🚀
 
 ```
 
-
+TEM QUE FAZER OS LOYOUTS AINDA DAS PROXIMAS PAGES ( HOME CONCLUIDA )
 
 ```
