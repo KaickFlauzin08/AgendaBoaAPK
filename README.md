@@ -71,9 +71,3 @@ Atualmente em fase de refinamento de interface, otimização de rotas e expansã
 ## 👨‍💻 Autor
 
 Desenvolvido por **Kaick** 🚀
-
-```
-
-TEM QUE FAZER OS LOYOUTS AINDA DAS PROXIMAS PAGES ( HOME CONCLUIDA )
-
-```
