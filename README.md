@@ -1,7 +1,3 @@
-Aqui tem um modelo de **README.md** profissional, moderno e completo para o seu projeto **AgendaBoaAPK** (.NET MAUI). Pode copiar, colar na raiz do seu repositório Git e ajustar o que achar necessário.
-
----
-
 # AgendaBoaAPK 📱
 
 **AgendaBoaAPK** é um aplicativo mobile multiplataforma desenvolvido em **.NET MAUI** com foco em gestão comercial, projetado para otimizar o dia a dia de prestadores de serviços, barbearias e pequenos negócios. O aplicativo permite o controle prático de pedidos, agendamentos, clientes, estoque de peças e o fluxo financeiro de forma rápida e intuitiva.
