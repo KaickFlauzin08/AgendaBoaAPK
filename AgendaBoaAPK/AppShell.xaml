@@ -3,60 +3,57 @@
     x:Class="AgendaBoaAPK.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:AgendaBoaAPK"
     xmlns:views="clr-namespace:AgendaBoaAPK.Views"
-    Shell.BackgroundColor="#F6F6F8"
-    Title="AgendaBoaAPK">
+    FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="{StaticResource CorFundo}"
+    Shell.ForegroundColor="{StaticResource CorPrimaria}"
+    Shell.TitleColor="{StaticResource CorPrimaria}"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarTitleColor="{StaticResource CorPrimaria}"
+    Shell.TabBarUnselectedColor="#9A9AA5"
+    Shell.FlyoutBackgroundColor="White">
 
-    <TabBar >
-        <Tab Title="Início" Icon="ic_home.png">
-            <ShellContent
-                Title="Início"
-                ContentTemplate="{DataTemplate views:HomePage}"
-                Route="MainPage" />
-        </Tab>
+    <!-- Abas de baixo: Início e Gestão -->
+    <FlyoutItem Title="Início" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Início" Route="home" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Gestão" Route="gestao" ContentTemplate="{DataTemplate views:GestaoPage}" />
+    </FlyoutItem>
 
-        <Tab Title="Pedidos" Icon="ic_pedidos.png">
-            <ShellContent
-                Title="Pedidos"
-                ContentTemplate="{DataTemplate views:PedidosPage}"
-                Route="PedidosPage" />
-        </Tab>
+    <!-- Menu lateral (as linhas são criadas no AppShell.xaml.cs) -->
+    <Shell.FlyoutContent>
+        <ScrollView>
+            <VerticalStackLayout Padding="0,24,0,16" Spacing="0">
+                <Label Text="✕" FontSize="22" TextColor="#8A8A95" HorizontalOptions="End" Margin="0,0,24,0" />
 
-        <Tab Title="Agenda" Icon="ic_agenda.png">
-            <ShellContent
-                Title="Agenda"
-                ContentTemplate="{DataTemplate views:AgendaPage}"
-                Route="AgendaPage" />
-        </Tab>
+                <Grid ColumnDefinitions="Auto,*,Auto" Padding="20,10,20,10" ColumnSpacing="12">
+                    <Grid WidthRequest="80" HeightRequest="70">
+                        <Border BackgroundColor="{StaticResource CorPrimariaClara}" Stroke="Transparent"
+                                WidthRequest="46" HeightRequest="46" HorizontalOptions="Start" VerticalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="23" /></Border.StrokeShape>
+                            <Label Text="💼" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="#E4E2FA" Stroke="White" StrokeThickness="2"
+                                WidthRequest="54" HeightRequest="54" HorizontalOptions="End" VerticalOptions="End">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="27" /></Border.StrokeShape>
+                            <Label Text="👤" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Label Grid.Column="1" VerticalOptions="Center" Text="Adicione informações pessoais e do negócio"
+                           TextColor="{StaticResource CorPrimaria}" FontAttributes="Bold" />
+                    <Border Grid.Column="2" BackgroundColor="{StaticResource CorPrimaria}" Stroke="Transparent"
+                            WidthRequest="40" HeightRequest="40" VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
+                        <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
 
-        <Tab Title="Financeiro" Icon="ic_financeiro.png">
-            <ShellContent
-                Title="Financeiro"
-                ContentTemplate="{DataTemplate views:FinanceiroPage}"
-                Route="FinanceiroPage" />
-        </Tab>
+                <Label Text="Preferências" FontAttributes="Bold" FontSize="17" Margin="20,18,20,6"
+                       TextColor="{StaticResource CorTexto}" />
+                <VerticalStackLayout x:Name="menuPreferencias" />
 
-        <Tab Title="Clientes" Icon="ic_clientes.png">
-            <ShellContent
-                Title="Clientes"
-                ContentTemplate="{DataTemplate views:ClientesPage}"
-                Route="ClientesPage" />
-        </Tab>
-
-        <Tab Title="Peças" Icon="ic_box.png">
-            <ShellContent
-                Title="Peças"
-                ContentTemplate="{DataTemplate views:PecasPage}"
-                Route="PecasPage" />
-        </Tab>
-
-        <Tab Title="Serviços" Icon="ic_servicos.png">
-            <ShellContent
-                Title="Serviços"
-                ContentTemplate="{DataTemplate views:ServicosPage}"
-                Route="ServicosPage" />
-        </Tab>
-    </TabBar>
-
+                <BoxView HeightRequest="1" Color="#E8E8EE" Margin="20,10" />
+                <VerticalStackLayout x:Name="menuOutros" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Shell.FlyoutContent>
 </Shell>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaBoaAPK.Views.AparenciaPage"
+             Shell.PresentationMode="Modal"
+             BackgroundColor="#80000000">
+
+    <Grid RowDefinitions="*,Auto">
+        <BoxView Grid.Row="0" Color="Transparent">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnFechar" />
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <Border Grid.Row="1"
+                BackgroundColor="{DynamicResource CorCartaoBranco}"
+                Stroke="Transparent"
+                Padding="24,24,24,32">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="22,22,0,0" />
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="20">
+                <Label Text="Aparência"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource CorTexto}" />
+
+                <!-- Claro -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" Padding="0,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionar" CommandParameter="light" />
+                    </Grid.GestureRecognizers>
+                    <Border x:Name="radioLightOuter" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent"
+                            StrokeThickness="2" VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <Border x:Name="radioLightInner" WidthRequest="12" HeightRequest="12" Stroke="Transparent"
+                                HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="6" /></Border.StrokeShape>
+                        </Border>
+                    </Border>
+                    <Label Grid.Column="1" Text="Claro" FontSize="18" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Escuro -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" Padding="0,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionar" CommandParameter="dark" />
+                    </Grid.GestureRecognizers>
+                    <Border x:Name="radioDarkOuter" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent"
+                            StrokeThickness="2" VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <Border x:Name="radioDarkInner" WidthRequest="12" HeightRequest="12" Stroke="Transparent"
+                                HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="6" /></Border.StrokeShape>
+                        </Border>
+                    </Border>
+                    <Label Grid.Column="1" Text="Escuro" FontSize="18" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Sistema -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" Padding="0,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionar" CommandParameter="system" />
+                    </Grid.GestureRecognizers>
+                    <Border x:Name="radioSystemOuter" WidthRequest="24" HeightRequest="24" BackgroundColor="Transparent"
+                            StrokeThickness="2" VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <Border x:Name="radioSystemInner" WidthRequest="12" HeightRequest="12" Stroke="Transparent"
+                                HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="6" /></Border.StrokeShape>
+                        </Border>
+                    </Border>
+                    <Label Grid.Column="1" Text="Sistema" FontSize="18" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,17 +1,17 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using AgendaBoaAPK.Services;
 
-namespace AgendaBoaAPK
+namespace AgendaBoaAPK;
+
+public partial class App : Application
 {
-    public partial class App : Application
+    public App()
     {
-        public App()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        ThemeHelper.Initialize();
+    }
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(new AppShell());
     }
 }

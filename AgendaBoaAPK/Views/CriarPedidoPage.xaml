@@ -2,11 +2,293 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AgendaBoaAPK.Views.CriarPedidoPage"
-             Title="CriarPedidoPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Topo: X para fechar + título -->
+        <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto" BackgroundColor="White">
+            <Label Text="✕" FontSize="28" TextColor="#3F3A96" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFechar" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Grid.Column="1" Text="Pedido" FontSize="20" FontAttributes="Bold" TextColor="#3F3A96"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+            <Label Grid.Column="2" Text="    " />
+        </Grid>
+        <BoxView Grid.Row="0" HeightRequest="1" Color="#E4E4EC" VerticalOptions="End" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16,20,24" Spacing="14">
+
+                <!-- Número e data do pedido -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout>
+                        <Label x:Name="lblNumero" FontSize="22" FontAttributes="Bold" TextColor="#2B2B2F" />
+                        <Label x:Name="lblData" FontSize="19" TextColor="#6B6B76" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" Text="✏️" FontSize="28" TextColor="#3F3A96" VerticalOptions="Center" />
+                </Grid>
+
+                <Border Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="White" Padding="16,0" HeightRequest="56">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="6" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCliente" />
+                    </Border.GestureRecognizers>
+                    <Label Text="Selecione ou adicione um cliente" FontSize="18" TextColor="#6B6B76" VerticalOptions="Center" />
+                </Border>
+                <Border Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="White" Padding="16,0" HeightRequest="56">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="6" />
+                    </Border.StrokeShape>
+                    <Entry Placeholder="Referência" FontSize="18" PlaceholderColor="#6B6B76" TextColor="#2B2B2F" VerticalOptions="Center" />
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
+                    <Label Text="Compromissos" FontSize="30" FontAttributes="Bold" TextColor="#2B2B2F" VerticalOptions="Center" />
+                    <Border Grid.Column="1" BackgroundColor="#EEEEF3" Stroke="Transparent" WidthRequest="40" HeightRequest="40">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAlternar" CommandParameter="1" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="setaCompromissos" Text="˄" FontSize="22" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+                <VerticalStackLayout x:Name="corpoCompromissos" Spacing="4">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="📅" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Marcar compromisso" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
+                    <Label Text="Pedido" FontSize="30" FontAttributes="Bold" TextColor="#2B2B2F" VerticalOptions="Center" />
+                    <Border Grid.Column="1" BackgroundColor="#EEEEF3" Stroke="Transparent" WidthRequest="40" HeightRequest="40">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAlternar" CommandParameter="2" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="setaPedido" Text="˄" FontSize="22" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+                <VerticalStackLayout x:Name="corpoPedido" Spacing="4">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="📋" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Serviços" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="📦" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Peças" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="🏷️" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Desconto" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="🚚" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Taxa de entrega" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="💲" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Outras taxas" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Border BackgroundColor="#F5F5F8" Stroke="Transparent" Padding="16,16" Margin="0,8,0,0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Total" FontSize="19" TextColor="#2B2B2F" />
+                            <Label x:Name="lblTotal" Grid.Column="1" Text="R$ 0,00" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
+                    <Label Text="Detalhes" FontSize="30" FontAttributes="Bold" TextColor="#2B2B2F" VerticalOptions="Center" />
+                    <Border Grid.Column="1" BackgroundColor="#EEEEF3" Stroke="Transparent" WidthRequest="40" HeightRequest="40">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="20" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAlternar" CommandParameter="3" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="setaDetalhes" Text="˄" FontSize="22" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+                <VerticalStackLayout x:Name="corpoDetalhes" Spacing="4">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="💳" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Condições de pagamento" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="💲" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <VerticalStackLayout Spacing="0">
+                                <Label Text="Meios de pagamento" FontSize="19" TextColor="#2B2B2F" />
+                                <Label Text="Boleto, transferência bancária, dinheiro, cheque, cartão, Pix" FontSize="17" TextColor="#6B6B76" LineBreakMode="TailTruncation" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Label Grid.Column="2" Text="›" FontSize="30" TextColor="#3F3A96" VerticalOptions="Center" />
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="🛡️" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Garantia" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="📄" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Cláusulas contratuais" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                            <Border BackgroundColor="#5B54C4" Stroke="Transparent" Padding="14,7">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                                <Label Text="👑 Top" TextColor="White" FontSize="15" />
+                            </Border>
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="📄" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Informações adicionais" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="📄" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Anotações" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <Border Grid.Column="2" BackgroundColor="#3F3A96" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="19" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="📄" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Relatório" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                            <Border BackgroundColor="#B98BD9" Stroke="Transparent" Padding="14,7">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                                <Label Text="🚀 Pro" TextColor="White" FontSize="15" />
+                            </Border>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
+                    <Label Text="Fotos" FontSize="30" FontAttributes="Bold" TextColor="#2B2B2F" VerticalOptions="Center" />
+                </Grid>
+                <VerticalStackLayout x:Name="corpoFotos" Spacing="4">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Label Text="🖼️" FontSize="24" TextColor="#3F3A96" VerticalOptions="Center" WidthRequest="30" />
+                        <Grid Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Inserir foto" FontSize="19" TextColor="#2B2B2F" />
+                        </Grid>
+                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                            <Border BackgroundColor="#B98BD9" Stroke="Transparent" Padding="14,7">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                                <Label Text="🚀 Pro" TextColor="White" FontSize="15" />
+                            </Border>
+                            <Border BackgroundColor="#5B54C4" Stroke="Transparent" Padding="14,7">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                                <Label Text="👑 Top" TextColor="White" FontSize="15" />
+                            </Border>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="2" BackgroundColor="White" Stroke="#E4E4EC" StrokeThickness="0.5" Padding="16,10">
+            <Button Text="salvar pedido" BackgroundColor="#3F3A96" TextColor="White" FontSize="18"
+                    CornerRadius="8" HeightRequest="52" Clicked="OnSalvar" />
+        </Border>
+    </Grid>
 </ContentPage>

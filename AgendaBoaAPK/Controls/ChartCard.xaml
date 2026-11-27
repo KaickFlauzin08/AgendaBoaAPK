@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaBoaAPK.Controls.ChartCard">
+    <Border Style="{StaticResource CartaoBranco}" Padding="16,18,16,18">
+        <VerticalStackLayout Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout>
+                    <Label x:Name="lblTitulo" FontSize="19" FontAttributes="Bold" TextColor="{StaticResource CorTexto}" />
+                    <Label x:Name="lblSub" FontSize="13" TextColor="{StaticResource CorCinza}" IsVisible="False" />
+                </VerticalStackLayout>
+                <Border x:Name="info" Grid.Column="1" Stroke="#BDBDC8" StrokeThickness="1.5" BackgroundColor="Transparent"
+                        WidthRequest="26" HeightRequest="26" VerticalOptions="Start">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="13" /></Border.StrokeShape>
+                    <Label Text="i" FontSize="14" TextColor="#BDBDC8" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+            </Grid>
+
+            <Border BackgroundColor="#F5F5F8" Stroke="Transparent" HeightRequest="110">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Label x:Name="lblIcone" Text="📊" FontSize="44" Opacity="0.35" HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <Label Text="Nenhuma informação disponível" HorizontalOptions="Center" TextColor="{StaticResource CorCinza}" FontSize="14" />
+
+            <Border BackgroundColor="#5B54C4" Stroke="Transparent" HorizontalOptions="Center" Padding="14,6">
+                <Border.StrokeShape><RoundRectangle CornerRadius="6" /></Border.StrokeShape>
+                <Label Text="👑 Top" TextColor="White" FontSize="14" />
+            </Border>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>
