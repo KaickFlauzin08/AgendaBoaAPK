@@ -5,13 +5,13 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:AgendaBoaAPK.Views"
     FlyoutBehavior="Flyout"
-    Shell.BackgroundColor="{StaticResource CorFundo}"
-    Shell.ForegroundColor="{StaticResource CorPrimaria}"
-    Shell.TitleColor="{StaticResource CorPrimaria}"
-    Shell.TabBarBackgroundColor="White"
-    Shell.TabBarTitleColor="{StaticResource CorPrimaria}"
+    Shell.BackgroundColor="{DynamicResource CorFundo}"
+    Shell.ForegroundColor="{DynamicResource CorPrimaria}"
+    Shell.TitleColor="{DynamicResource CorPrimaria}"
+    Shell.TabBarBackgroundColor="{DynamicResource CorCartaoBranco}"
+    Shell.TabBarTitleColor="{DynamicResource CorPrimaria}"
     Shell.TabBarUnselectedColor="#9A9AA5"
-    Shell.FlyoutBackgroundColor="White">
+    Shell.FlyoutBackgroundColor="{DynamicResource CorCartaoBranco}">
 
     <!-- Abas de baixo: Início e Gestão -->
     <FlyoutItem Title="Início" FlyoutDisplayOptions="AsMultipleItems">
@@ -25,33 +25,22 @@
             <VerticalStackLayout Padding="0,24,0,16" Spacing="0">
                 <Label Text="✕" FontSize="22" TextColor="#8A8A95" HorizontalOptions="End" Margin="0,0,24,0" />
 
-                <Grid ColumnDefinitions="Auto,*,Auto" Padding="20,10,20,10" ColumnSpacing="12">
-                    <Grid WidthRequest="80" HeightRequest="70">
-                        <Border BackgroundColor="{StaticResource CorPrimariaClara}" Stroke="Transparent"
-                                WidthRequest="46" HeightRequest="46" HorizontalOptions="Start" VerticalOptions="Start">
-                            <Border.StrokeShape><RoundRectangle CornerRadius="23" /></Border.StrokeShape>
-                            <Label Text="💼" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-                        <Border BackgroundColor="#E4E2FA" Stroke="White" StrokeThickness="2"
-                                WidthRequest="54" HeightRequest="54" HorizontalOptions="End" VerticalOptions="End">
-                            <Border.StrokeShape><RoundRectangle CornerRadius="27" /></Border.StrokeShape>
-                            <Label Text="👤" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-                    </Grid>
-                    <Label Grid.Column="1" VerticalOptions="Center" Text="Adicione informações pessoais e do negócio"
-                           TextColor="{StaticResource CorPrimaria}" FontAttributes="Bold" />
-                    <Border Grid.Column="2" BackgroundColor="{StaticResource CorPrimaria}" Stroke="Transparent"
-                            WidthRequest="40" HeightRequest="40" VerticalOptions="Center">
-                        <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
-                        <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                <!-- Logo + nome -->
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" Padding="20,10,20,10">
+                    <Border WidthRequest="60" HeightRequest="60" Stroke="Transparent"
+                            BackgroundColor="{DynamicResource CorPrimariaClara}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="30" /></Border.StrokeShape>
+                        <Image Source="logo_denilson.png" Aspect="AspectFill" />
                     </Border>
+                    <Label Grid.Column="1" Text="DENILSON" FontSize="24" FontAttributes="Bold"
+                           TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
                 </Grid>
 
                 <Label Text="Preferências" FontAttributes="Bold" FontSize="17" Margin="20,18,20,6"
-                       TextColor="{StaticResource CorTexto}" />
+                       TextColor="{DynamicResource CorTexto}" />
                 <VerticalStackLayout x:Name="menuPreferencias" />
 
-                <BoxView HeightRequest="1" Color="#E8E8EE" Margin="20,10" />
+                <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" Margin="20,10" />
                 <VerticalStackLayout x:Name="menuOutros" />
             </VerticalStackLayout>
         </ScrollView>

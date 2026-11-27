@@ -8,7 +8,6 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
 
-        // "nome da rota" -> "tela que abre"
         Routing.RegisterRoute("pedidos", typeof(PedidosPage));
         Routing.RegisterRoute("agenda", typeof(AgendaPage));
         Routing.RegisterRoute("financeiro", typeof(FinanceiroPage));
@@ -16,8 +15,9 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("servicos", typeof(ServicosPage));
         Routing.RegisterRoute("pecas", typeof(PecasPage));
         Routing.RegisterRoute("pecasservicos", typeof(PecasServicosPage));
+        Routing.RegisterRoute("configuracoes", typeof(ConfiguracoesPage));
+        Routing.RegisterRoute("aparencia", typeof(AparenciaPage));
 
-        // Linhas do menu lateral: ícone, texto, rota (vazia = só o visual)
         (string icone, string texto, string rota)[] prefs =
         {
             ("📋", "Pedidos", "pedidos"),
@@ -29,8 +29,8 @@ public partial class AppShell : Shell
         };
         (string icone, string texto, string rota)[] outros =
         {
-            ("⚙️", "Outras configurações", ""),
-            ("🌙", "Modo escuro", "")
+            ("⚙️", "Outras configurações", "configuracoes"),
+            ("🌙", "Modo escuro", "aparencia")
         };
         foreach (var p in prefs) menuPreferencias.Children.Add(Linha(p.icone, p.texto, p.rota));
         foreach (var o in outros) menuOutros.Children.Add(Linha(o.icone, o.texto, o.rota));
@@ -47,9 +47,15 @@ public partial class AppShell : Shell
                 new ColumnDefinition(34), new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto)
             }
         };
+
+        var lblTexto = new Label { Text = texto, FontSize = 16, VerticalOptions = LayoutOptions.Center };
+        lblTexto.SetDynamicResource(Label.TextColorProperty, "CorPrimaria");
+        var lblSeta = new Label { Text = "›", FontSize = 26, VerticalOptions = LayoutOptions.Center };
+        lblSeta.SetDynamicResource(Label.TextColorProperty, "CorPrimaria");
+
         g.Add(new Label { Text = icone, FontSize = 22, VerticalOptions = LayoutOptions.Center }, 0, 0);
-        g.Add(new Label { Text = texto, FontSize = 16, TextColor = Color.FromArgb("#3F3A96"), VerticalOptions = LayoutOptions.Center }, 1, 0);
-        g.Add(new Label { Text = "›", FontSize = 26, TextColor = Color.FromArgb("#3F3A96"), VerticalOptions = LayoutOptions.Center }, 2, 0);
+        g.Add(lblTexto, 1, 0);
+        g.Add(lblSeta, 2, 0);
 
         var toque = new TapGestureRecognizer();
         toque.Tapped += async (_, _) =>

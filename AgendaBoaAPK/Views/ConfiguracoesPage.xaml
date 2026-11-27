@@ -37,41 +37,17 @@
                 </VerticalStackLayout>
                 <Label Grid.Column="1" Text="⬇" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
             </Grid>
-
-            <!-- Seção Sobre o app -->
-            <Label Text="Sobre o app"
-                   FontSize="16"
-                   FontAttributes="Bold"
-                   TextColor="{DynamicResource CorTexto}"
-                   Margin="0,26,0,10" />
-
-            <Grid ColumnDefinitions="*,Auto" Padding="0,16">
-                <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnTermosUso" />
-                </Grid.GestureRecognizers>
-                <Label Text="Termos de Uso" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
-                <Label Grid.Column="1" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
-            </Grid>
             <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
 
-            <Grid ColumnDefinitions="*,Auto" Padding="0,16">
+            <Grid ColumnDefinitions="*,Auto" Padding="0,14">
                 <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnPoliticaPrivacidade" />
-                </Grid.GestureRecognizers>
-                <Label Text="Política de Privacidade" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
-                <Label Grid.Column="1" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
-            </Grid>
-            <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
-
-            <Grid ColumnDefinitions="*,Auto" Padding="0,16">
-                <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnMedidasIrreversiveis" />
+                    <TapGestureRecognizer Tapped="OnImportarDados" />
                 </Grid.GestureRecognizers>
                 <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                    <Label Text="Medidas irreversíveis" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Text="Excluir conta, etc." FontSize="16" TextColor="{DynamicResource CorCinza}" />
+                    <Label Text="Importar dados" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label Text="Restaure um arquivo que você exportou" FontSize="16" TextColor="{DynamicResource CorCinza}" />
                 </VerticalStackLayout>
-                <Label Grid.Column="1" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="⬆" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
             </Grid>
 
         </VerticalStackLayout>
