@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AgendaBoaAPK.ViewModels"
+             x:Class="AgendaBoaAPK.Views.NovoClientePage"
+             x:DataType="vm:NovoClienteViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource CorFundoPagina}">
+
+    <ContentPage.Resources>
+        <!-- Caixa de campo: borda cinza arredondada, igual ao Agenda Boa -->
+        <Style x:Key="CampoBorda" TargetType="Border">
+            <Setter Property="Stroke" Value="{DynamicResource CorCampoBorda}" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource CorFundoPagina}" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="HeightRequest" Value="56" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 6" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Topo: X para fechar + título -->
+        <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto" BackgroundColor="{DynamicResource CorFundoPagina}">
+            <Label Text="✕" FontSize="28" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center">
+                <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding FecharCommand}" /></Label.GestureRecognizers>
+            </Label>
+            <Label Grid.Column="1" Text="Cliente" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+            <Label Grid.Column="2" Text="    " />
+        </Grid>
+        <BoxView Grid.Row="0" HeightRequest="1" Color="#E4E4EC" VerticalOptions="End" />
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20,16,20,24" Spacing="12">
+
+                <Border Style="{StaticResource CampoBorda}">
+                    <Entry Placeholder="Nome" Text="{Binding Nome}" FontSize="17" VerticalOptions="Center" />
+                </Border>
+
+                <Border Style="{StaticResource CampoBorda}" Padding="12,0">
+                    <Picker Title="Como você conseguiu esse cliente?" ItemsSource="{Binding Origens}"
+                            SelectedItem="{Binding Origem}" FontSize="17" TextColor="{DynamicResource CorTexto}"
+                            TitleColor="{DynamicResource CorCinza}" />
+                </Border>
+
+                <!-- Tipo de cliente -->
+                <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                    <Grid.GestureRecognizers><TapGestureRecognizer Command="{Binding AlternarCommand}" CommandParameter="tipo" /></Grid.GestureRecognizers>
+                    <Label Text="Tipo de cliente" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    <Border Grid.Column="1" WidthRequest="34" HeightRequest="34" Stroke="Transparent" BackgroundColor="{DynamicResource CorCirculoVazio}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="17" /></Border.StrokeShape>
+                        <Label Text="˅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding TipoAberto}" Value="True">
+                                    <Setter Property="Text" Value="˄" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                </Grid>
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding TipoAberto}">
+                    <HorizontalStackLayout Spacing="24">
+                        <RadioButton GroupName="tipo" Content="Pessoa física" IsChecked="{Binding PessoaFisica}" TextColor="{DynamicResource CorTexto}" />
+                        <RadioButton GroupName="tipo" Content="Pessoa jurídica" IsChecked="{Binding PessoaJuridica}" TextColor="{DynamicResource CorTexto}" />
+                    </HorizontalStackLayout>
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Entry Placeholder="{Binding TextoDocumento}" Text="{Binding Documento}" Keyboard="Numeric" FontSize="17" VerticalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Telefone e e-mail -->
+                <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                    <Grid.GestureRecognizers><TapGestureRecognizer Command="{Binding AlternarCommand}" CommandParameter="contato" /></Grid.GestureRecognizers>
+                    <Label Text="Telefone e e-mail" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    <Border Grid.Column="1" WidthRequest="34" HeightRequest="34" Stroke="Transparent" BackgroundColor="{DynamicResource CorCirculoVazio}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="17" /></Border.StrokeShape>
+                        <Label Text="˅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding ContatoAberto}" Value="True">
+                                    <Setter Property="Text" Value="˄" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                </Grid>
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding ContatoAberto}">
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Entry Placeholder="Telefone" Text="{Binding Telefone}" Keyboard="Telephone" FontSize="17" VerticalOptions="Center" />
+                    </Border>
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Entry Placeholder="E-mail" Text="{Binding Email}" Keyboard="Email" FontSize="17" VerticalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Endereço -->
+                <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                    <Grid.GestureRecognizers><TapGestureRecognizer Command="{Binding AlternarCommand}" CommandParameter="endereco" /></Grid.GestureRecognizers>
+                    <Label Text="Endereço" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    <Border Grid.Column="1" WidthRequest="34" HeightRequest="34" Stroke="Transparent" BackgroundColor="{DynamicResource CorCirculoVazio}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="17" /></Border.StrokeShape>
+                        <Label Text="˅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding EnderecoAberto}" Value="True">
+                                    <Setter Property="Text" Value="˄" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                </Grid>
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding EnderecoAberto}">
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Grid ColumnDefinitions="*,Auto">
+                        <Entry Placeholder="CEP (preenche o resto sozinho)" Text="{Binding Cep}" Keyboard="Numeric" MaxLength="9" FontSize="17" VerticalOptions="Center" />
+                        <ActivityIndicator Grid.Column="1" IsRunning="{Binding BuscandoCep}" IsVisible="{Binding BuscandoCep}"
+                                           Color="{DynamicResource CorPrimaria}" HeightRequest="24" WidthRequest="24" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                    <Label Text="{Binding AvisoCep}" FontSize="14" TextColor="{DynamicResource CorCinza}" Margin="4,-4,0,0" />
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Entry Placeholder="Logradouro" Text="{Binding Logradouro}" FontSize="17" VerticalOptions="Center" />
+                    </Border>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Style="{StaticResource CampoBorda}">
+                            <Entry Placeholder="Número" Text="{Binding Numero}" FontSize="17" VerticalOptions="Center" />
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource CampoBorda}">
+                            <Entry Placeholder="Complemento" Text="{Binding Complemento}" FontSize="17" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Entry Placeholder="Bairro" Text="{Binding Bairro}" FontSize="17" VerticalOptions="Center" />
+                    </Border>
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Entry Placeholder="Cidade" Text="{Binding Cidade}" FontSize="17" VerticalOptions="Center" />
+                    </Border>
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Entry Placeholder="Estado (UF)" Text="{Binding Estado}" MaxLength="2" FontSize="17" VerticalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Detalhes -->
+                <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                    <Grid.GestureRecognizers><TapGestureRecognizer Command="{Binding AlternarCommand}" CommandParameter="detalhes" /></Grid.GestureRecognizers>
+                    <Label Text="Detalhes" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    <Border Grid.Column="1" WidthRequest="34" HeightRequest="34" Stroke="Transparent" BackgroundColor="{DynamicResource CorCirculoVazio}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="17" /></Border.StrokeShape>
+                        <Label Text="˅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding DetalhesAberto}" Value="True">
+                                    <Setter Property="Text" Value="˄" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                </Grid>
+                <VerticalStackLayout Spacing="12" IsVisible="{Binding DetalhesAberto}">
+                    <Border Style="{StaticResource CampoBorda}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding TextoAniversario}" FontSize="17" VerticalOptions="Center"
+                                   TextColor="{DynamicResource CorCinza}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding TemAniversario}" Value="True">
+                                        <Setter Property="TextColor" Value="{DynamicResource CorTexto}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <!-- Calendário invisível por cima: tocar no campo abre a escolha da data -->
+                            <DatePicker Date="{Binding AniversarioData}" MaximumDate="{Binding HojeMaximo}"
+                                        Format="dd/MM/yyyy" Opacity="0" />
+                            <Label Grid.Column="1" Text="✕" FontSize="18" TextColor="{DynamicResource CorCinza}"
+                                   VerticalOptions="Center" Padding="8" IsVisible="{Binding TemAniversario}">
+                                <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding LimparAniversarioCommand}" /></Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource CampoBorda}" HeightRequest="130" Padding="16,4">
+                        <Editor Placeholder="Anotações" Text="{Binding Anotacoes}" FontSize="17" AutoSize="Disabled" />
+                    </Border>
+                    <Label Text="O cliente não verá essas anotações." FontSize="14" TextColor="{DynamicResource CorCinza}" Margin="4,0,0,0" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="2" Style="{StaticResource BarraInferior}">
+            <Button Text="salvar cliente" Style="{StaticResource BotaoPrincipal}" Command="{Binding SalvarCommand}" />
+        </Border>
+    </Grid>
+</ContentPage>

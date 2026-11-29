@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
+             x:Class="AgendaBoaAPK.Views.AgendaPage"
+             Title="Agenda"
+             BackgroundColor="{DynamicResource CorFundoPagina}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Padding="16,12">
+            <Border x:Name="boxStatus" Style="{StaticResource CartaoBranco}" Stroke="{DynamicResource CorPrimaria}" StrokeThickness="1.5" Padding="0" HeightRequest="54">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="14,0,6,0">
+                    <BoxView WidthRequest="4" HeightRequest="26" Color="#5B8DD6" VerticalOptions="Center" />
+                    <Picker x:Name="pickerStatus" Grid.Column="1" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                </Grid>
+            </Border>
+            <Border x:Name="botaoCalendario" Grid.Column="1" Style="{StaticResource CartaoBranco}" Padding="0" HeightRequest="54">
+                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCalendario" /></Border.GestureRecognizers>
+                <Label Text="📅  Calendário" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </Grid>
+
+        <c:EmptyStateView x:Name="listaVazia" Grid.Row="1" Icone="📅" Titulo="Agendar um compromisso"
+                          Subtitulo="É super fácil organizar sua rotina de trabalho!" />
+
+        <ScrollView x:Name="painelCalendario" Grid.Row="1" IsVisible="False">
+            <VerticalStackLayout Padding="16,0" Spacing="6">
+                <Grid ColumnDefinitions="*,Auto,Auto" Padding="4,6">
+                    <Label x:Name="lblMes" FontSize="18" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="‹" FontSize="32" TextColor="{DynamicResource CorCinza}" Margin="0,0,26,0" />
+                    <Label Grid.Column="2" Text="›" FontSize="32" TextColor="{DynamicResource CorCinza}" Margin="0,0,8,0" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*" Margin="0,8,0,4">
+                    <Label Text="D" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                    <Label Grid.Column="1" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                    <Label Grid.Column="2" Text="T" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                    <Label Grid.Column="3" Text="Q" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                    <Label Grid.Column="4" Text="Q" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                    <Label Grid.Column="5" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                    <Label Grid.Column="6" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                </Grid>
+                <FlexLayout x:Name="diasMes" Wrap="Wrap" Direction="Row" />
+                <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" Margin="0,14,0,10" />
+                <Label x:Name="lblDia" Text="Hoje" FontSize="26" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="4,0" />
+                <Label Text="Nenhum compromisso nesta data." FontSize="16" TextColor="{DynamicResource CorCinza}" Margin="4,10" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <Border Grid.Row="2" Style="{StaticResource BarraInferior}">
+            <Button Text="📅  novo compromisso" Style="{StaticResource BotaoPrincipal}" />
+        </Border>
+    </Grid>
+</ContentPage>

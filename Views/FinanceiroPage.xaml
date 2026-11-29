@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
+             x:Class="AgendaBoaAPK.Views.FinanceiroPage"
+             Title="Financeiro"
+             BackgroundColor="{DynamicResource CorFundoPagina}">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="16">
+
+                <Border Style="{StaticResource CartaoBranco}" Padding="14,0">
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="Você tá vendo:" VerticalOptions="Center" TextColor="{DynamicResource CorCinza}" />
+                        <Picker x:Name="pickerPeriodo" WidthRequest="220" TextColor="{DynamicResource CorTexto}" FontAttributes="Bold" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Cartao}" Padding="18,16">
+                    <VerticalStackLayout>
+                        <Label Text="Receita" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,0,8" />
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                        <Label Text="🟢  Recebido" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                        <Label Text="🟩  A receber" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                        <Label Text="🟠  Em atraso" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,14,0,4">
+                        <Label Text="Receita total" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,34,0" />
+                    </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Cartao}" Padding="18,16">
+                    <VerticalStackLayout>
+                        <Label Text="Custos" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,0,8" />
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                        <Label Text="🟣  Pago" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                        <Label Text="🟪  Previsto" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                        <Label Text="🔴  Em atraso" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,14,0,4">
+                        <Label Text="Custo total" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,34,0" />
+                    </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Atalhos financeiros" FontSize="24" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,8,0,0" />
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+                    <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="0">
+                        <VerticalStackLayout Spacing="22">
+                            <Label Text="👛" FontSize="24" />
+                            <Label Text="Salvar recebimento" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="1">
+                        <VerticalStackLayout Spacing="22">
+                            <Label Text="🧾" FontSize="24" />
+                            <Label Text="Salvar custo" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Style="{StaticResource Cartao}" Grid.Row="1" Grid.Column="0">
+                        <VerticalStackLayout Spacing="22">
+                            <Label Text="🧾" FontSize="24" />
+                            <Label Text="Emitir recibo" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" Margin="0,8" />
+
+                <!-- Chamada para os gráficos -->
+                <Label Text="📈💵" FontSize="90" HorizontalOptions="Center" Margin="0,10" />
+                <Label Text="Controle suas finanças com gráficos avançados" FontSize="22" FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" TextColor="{DynamicResource CorTexto}" />
+                <Button Style="{StaticResource BotaoPrincipal}" BackgroundColor="{DynamicResource CorVerde}"
+                        Text="ver todos os gráficos financeiros   👑 Top" Clicked="OnVerGraficos" Margin="8,0,8,8" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" Style="{StaticResource BarraInferior}" Padding="16,14">
+            <Label Text="Resultado: R$ 0,00" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"
+                   TextColor="{DynamicResource CorPrimaria}" />
+        </Border>
+    </Grid>
+</ContentPage>

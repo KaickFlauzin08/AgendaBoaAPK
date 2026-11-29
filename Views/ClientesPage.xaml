@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
+             xmlns:vm="clr-namespace:AgendaBoaAPK.ViewModels"
+             xmlns:models="clr-namespace:AgendaBoaAPK.Models"
+             x:Class="AgendaBoaAPK.Views.ClientesPage"
+             x:DataType="vm:ClientesViewModel"
+             Title="Clientes"
+             BackgroundColor="{DynamicResource CorFundoPagina}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <VerticalStackLayout Spacing="6" Margin="16,12,16,8">
+            <Border Style="{StaticResource CartaoBranco}" Padding="14,0" HeightRequest="52">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                    <Label Text="🔍" FontSize="18" VerticalOptions="Center" />
+                    <Entry Grid.Column="1" Placeholder="Buscar cliente" Text="{Binding TextoPesquisa}"
+                           FontSize="16" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+            <Label Text="{Binding TextoQuantidade}" FontSize="14" TextColor="{DynamicResource CorCinza}" Margin="4,0" />
+        </VerticalStackLayout>
+
+        <c:EmptyStateView Grid.Row="1" Icone="👤" Titulo="Salve os contatos dos seus clientes"
+                          Subtitulo="Eles ficam salvos no seu celular"
+                          IsVisible="{Binding SemClientes}" />
+
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsBusy}" Command="{Binding CarregarCommand}"
+                     RefreshColor="{DynamicResource CorPrimaria}" IsVisible="{Binding TemClientes}">
+            <CollectionView ItemsSource="{Binding Clientes}" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ClienteItem">
+                        <Border Style="{StaticResource CartaoBranco}" Margin="16,0">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                                <Border WidthRequest="44" HeightRequest="44" Stroke="Transparent"
+                                        BackgroundColor="{DynamicResource CorPrimariaClara}">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="22" /></Border.StrokeShape>
+                                    <Label Text="{Binding Inicial}" FontSize="18" FontAttributes="Bold"
+                                           TextColor="{DynamicResource CorPrimaria}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Nome}" FontSize="17" FontAttributes="Bold"
+                                           TextColor="{DynamicResource CorTexto}" />
+                                    <Label Text="{Binding TelefoneExibicao}" FontSize="14"
+                                           TextColor="{DynamicResource CorCinza}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="✏️" FontSize="22" Padding="6" VerticalOptions="Center">
+                                    <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnEditarTapped" /></Label.GestureRecognizers>
+                                </Label>
+                                <Label Grid.Column="3" Text="🗑" FontSize="22" Padding="6" VerticalOptions="Center">
+                                    <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnExcluirTapped" /></Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Border Grid.Row="2" Style="{StaticResource BarraInferior}">
+            <Button Text="👤+  novo cliente" Style="{StaticResource BotaoPrincipal}" Command="{Binding NovoCommand}" />
+        </Border>
+    </Grid>
+</ContentPage>

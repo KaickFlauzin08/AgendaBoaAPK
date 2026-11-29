@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
+             x:Class="AgendaBoaAPK.Views.PecasServicosPage"
+             Title="Peças &amp; serviços"
+             BackgroundColor="{DynamicResource CorFundoPagina}">
+
+    <Grid RowDefinitions="*,Auto">
+        <VerticalStackLayout Padding="20,6">
+            <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Nome do catálogo" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                    <Label Text="Peças" FontSize="17" TextColor="{DynamicResource CorCinza}" />
+                </VerticalStackLayout>
+                <Label Grid.Column="1" Text="✏️" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Start" />
+            </Grid>
+            <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+            <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Unidades de medida" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                    <Label Text="unidades, centenas, milhares, dúzias, metros quadrados, quilômetros quadrados, hectare…" FontSize="17" TextColor="{DynamicResource CorCinza}" />
+                </VerticalStackLayout>
+                <Label Grid.Column="1" Text="✏️" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Start" />
+            </Grid>
+            <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+            <Grid ColumnDefinitions="*,Auto" Padding="0,14">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Controle de estoque" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                    <Label Text="Desativado" FontSize="17" TextColor="#D9534F" />
+                </VerticalStackLayout>
+                <Label Grid.Column="1" Text="✏️" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Start" />
+            </Grid>
+        </VerticalStackLayout>
+        <Border Grid.Row="1" Style="{StaticResource BarraInferior}">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="ir pra peças" Style="{StaticResource BotaoContorno}" Clicked="OnIrPecas" />
+                <Button Grid.Column="1" Text="ir pra serviços" Style="{StaticResource BotaoContorno}" Clicked="OnIrServicos" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>
