@@ -18,19 +18,18 @@ namespace AgendaBoaAPK
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            // Serviço do banco (um só, igual ao projeto da barbearia)
             builder.Services.AddSingleton<LocalDataService>();
 
-            // ViewModels
+            builder.Services.AddTransient<BackupViewModel>();
             builder.Services.AddTransient<ClientesViewModel>();
             builder.Services.AddTransient<NovoClienteViewModel>();
-            builder.Services.AddTransient<BackupViewModel>();
+            builder.Services.AddTransient<CriarPedidoViewModel>();
             builder.Services.AddTransient<PedidosPreferenciasViewModel>();
 
-            // Páginas que recebem ViewModel no construtor
             builder.Services.AddTransient<ClientesPage>();
             builder.Services.AddTransient<NovoClientePage>();
-            builder.Services.AddTransient<ConfiguracoesPage>();
+            builder.Services.AddTransient<PedidosPage>();
+            builder.Services.AddTransient<CriarPedidoPage>();
             builder.Services.AddTransient<PedidosPreferenciasPage>();
 
 #if DEBUG

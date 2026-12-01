@@ -1,6 +1,7 @@
+using System.Globalization;
+using System.Text;
 using AgendaBoaAPK.Models;
 using SQLite;
-using System.Text;
 
 namespace AgendaBoaAPK.Services;
 
@@ -87,7 +88,6 @@ public class LocalDataService
     private static string Caminho => Path.Combine(FileSystem.AppDataDirectory, "agendaboa.db3");
     private readonly SemaphoreSlim _dbLock = new(1, 1);
 
-    // A trava evita que 2 telas abram o banco ao mesmo tempo
     private async Task<SQLiteAsyncConnection> DbAsync()
     {
         if (_db is not null) return _db;
@@ -131,10 +131,22 @@ public class LocalDataService
     // ---------- Clientes ----------
     private static ClienteItem ParaItem(ClienteDb c) => new()
     {
-        Id = c.Id, Nome = c.Nome, Origem = c.Origem, PessoaJuridica = c.PessoaJuridica, Documento = c.Documento,
-        Telefone = c.Telefone, Email = c.Email, Cep = c.Cep, Logradouro = c.Logradouro ?? c.Endereco,
-        Numero = c.Numero, Complemento = c.Complemento, Bairro = c.Bairro, Cidade = c.Cidade, Estado = c.Estado,
-        Aniversario = c.Aniversario, Anotacoes = c.Anotacoes
+        Id = c.Id,
+        Nome = c.Nome,
+        Origem = c.Origem,
+        PessoaJuridica = c.PessoaJuridica,
+        Documento = c.Documento,
+        Telefone = c.Telefone,
+        Email = c.Email,
+        Cep = c.Cep,
+        Logradouro = c.Logradouro ?? c.Endereco,
+        Numero = c.Numero,
+        Complemento = c.Complemento,
+        Bairro = c.Bairro,
+        Cidade = c.Cidade,
+        Estado = c.Estado,
+        Aniversario = c.Aniversario,
+        Anotacoes = c.Anotacoes
     };
 
     private static void Copiar(ClienteItem de, ClienteDb para)
@@ -162,7 +174,7 @@ public class LocalDataService
         if ((c.Nome ?? "").Trim().Length < 2) return "Digite o nome do cliente.";
         var niver = Limpar(c.Aniversario);
         if (niver is not null && !DateTime.TryParseExact(niver, "dd/MM/yyyy",
-                System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out _))
+                CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
             return "Aniversário inválido. Use o formato dd/mm/aaaa.";
         return null;
     }
@@ -206,7 +218,6 @@ public class LocalDataService
     {
         var db = await DbAsync();
 
-        // compromissos e recebimentos antigos continuam, só perdem o vínculo com o cliente
         var comps = await db.Table<CompromissoDb>().Where(x => x.ClienteId == id).ToListAsync();
         foreach (var x in comps) { x.ClienteId = null; await db.UpdateAsync(x); }
 
@@ -217,7 +228,7 @@ public class LocalDataService
         return (true, null);
     }
 
-    // ---------- Configurações (guardadas no mesmo banco, entram no backup) ----------
+    // ---------- Configurações ----------
     public async Task<string?> LerConfigAsync(string chave)
     {
         var db = await DbAsync();
@@ -250,10 +261,15 @@ public class LocalDataService
 
     public async Task<(bool, string?)> AtualizarServicoAsync(int id, string nome, decimal valor, string? descricao)
     {
+        nome = (nome ?? "").Trim();
+        if (nome.Length < 2) return (false, "Digite o nome do serviço.");
+
         var db = await DbAsync();
         var s = await db.FindAsync<ServicoDb>(id);
         if (s is null) return (false, "Serviço não encontrado.");
-        s.Nome = (nome ?? "").Trim(); s.Valor = valor; s.Descricao = Limpar(descricao);
+        s.Nome = nome;
+        s.Valor = valor;
+        s.Descricao = Limpar(descricao);
         await db.UpdateAsync(s);
         return (true, null);
     }
@@ -277,17 +293,44 @@ public class LocalDataService
     {
         nome = (nome ?? "").Trim();
         if (nome.Length < 2) return (false, "Digite o nome da peça.");
+        var unidadeLimpa = string.IsNullOrWhiteSpace(unidade) ? "unidade" : unidade.Trim();
+
         var db = await DbAsync();
-        await db.InsertAsync(new PecaDb { Nome = nome, Unidade = string.IsNullOrWhiteSpace(unidade) ? "unidade" : unidade.Trim(), Valor = valor, Estoque = estoque });
+        var existentes = await db.Table<PecaDb>().ToListAsync();
+        var existente = existentes.FirstOrDefault(p =>
+            string.Equals(p.Nome, nome, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(p.Unidade, unidadeLimpa, StringComparison.OrdinalIgnoreCase));
+
+        if (existente is not null)
+        {
+            existente.Valor = valor;
+            existente.Estoque = estoque;
+            await db.UpdateAsync(existente);
+            return (true, null);
+        }
+
+        await db.InsertAsync(new PecaDb
+        {
+            Nome = nome,
+            Unidade = unidadeLimpa,
+            Valor = valor,
+            Estoque = estoque
+        });
         return (true, null);
     }
 
     public async Task<(bool, string?)> AtualizarPecaAsync(int id, string nome, string unidade, decimal valor, decimal estoque)
     {
+        nome = (nome ?? "").Trim();
+        if (nome.Length < 2) return (false, "Digite o nome da peça.");
+
         var db = await DbAsync();
         var p = await db.FindAsync<PecaDb>(id);
         if (p is null) return (false, "Peça não encontrada.");
-        p.Nome = (nome ?? "").Trim(); p.Unidade = unidade; p.Valor = valor; p.Estoque = estoque;
+        p.Nome = nome;
+        p.Unidade = string.IsNullOrWhiteSpace(unidade) ? "unidade" : unidade.Trim();
+        p.Valor = valor;
+        p.Estoque = estoque;
         await db.UpdateAsync(p);
         return (true, null);
     }
@@ -297,6 +340,97 @@ public class LocalDataService
         var db = await DbAsync();
         await db.DeleteAsync<PecaDb>(id);
         return (true, null);
+    }
+
+    // ---------- Recebimentos / Pedidos ----------
+    public async Task SalvarRecebimentoAsync(int? clienteId, string? descricao, decimal valor, DateTime dataHora, string? forma, string status = "A receber")
+    {
+        var db = await DbAsync();
+        await db.InsertAsync(new RecebimentoDb
+        {
+            ClienteId = clienteId,
+            Descricao = Limpar(descricao),
+            Valor = valor,
+            DataHora = dataHora,
+            Forma = Limpar(forma),
+            Status = string.IsNullOrWhiteSpace(status) ? "A receber" : status.Trim()
+        });
+    }
+
+    public async Task<List<RecebimentoDb>> GetRecebimentosAsync()
+    {
+        var db = await DbAsync();
+        return await db.Table<RecebimentoDb>()
+            .OrderByDescending(r => r.DataHora)
+            .ToListAsync();
+    }
+
+    public async Task MarcarRecebimentoPagoAsync(int id, bool pago)
+    {
+        var db = await DbAsync();
+        var r = await db.FindAsync<RecebimentoDb>(id);
+        if (r is null) return;
+
+        r.Status = pago ? "Recebido" : "A receber";
+        await db.UpdateAsync(r);
+    }
+
+    public async Task ExcluirRecebimentoAsync(int id)
+    {
+        var db = await DbAsync();
+        await db.DeleteAsync<RecebimentoDb>(id);
+    }
+
+    public async Task<List<PedidoItem>> GetPedidosAsync()
+    {
+        var db = await DbAsync();
+        var recebimentos = await db.Table<RecebimentoDb>()
+            .OrderByDescending(r => r.DataHora)
+            .ToListAsync();
+        var clientes = await db.Table<ClienteDb>().ToListAsync();
+        var mapaClientes = clientes.ToDictionary(c => c.Id, c => c.Nome);
+
+        return recebimentos.Select(r => new PedidoItem
+        {
+            Id = r.Id,
+            ClienteId = r.ClienteId,
+            ClienteNome = (r.ClienteId.HasValue && mapaClientes.TryGetValue(r.ClienteId.Value, out var nome))
+                ? nome
+                : "Cliente avulso",
+            Descricao = string.IsNullOrWhiteSpace(r.Descricao) ? "Pedido" : r.Descricao,
+            Valor = r.Valor,
+            DataHora = r.DataHora,
+            Forma = string.IsNullOrWhiteSpace(r.Forma) ? "Pix" : r.Forma,
+            Status = string.IsNullOrWhiteSpace(r.Status) ? "A receber" : r.Status
+        }).ToList();
+    }
+
+    public async Task AlternarStatusPedidoAsync(int id)
+    {
+        var db = await DbAsync();
+        var r = await db.FindAsync<RecebimentoDb>(id);
+        if (r is null) return;
+
+        r.Status = string.Equals(r.Status, "Recebido", StringComparison.OrdinalIgnoreCase)
+            ? "A receber"
+            : "Recebido";
+        await db.UpdateAsync(r);
+    }
+
+    public async Task ExcluirPedidoAsync(int id)
+    {
+        var db = await DbAsync();
+        await db.DeleteAsync<RecebimentoDb>(id);
+    }
+
+    public async Task AtualizarStatusPedidoAsync(int id, string novoStatus)
+    {
+        var db = await DbAsync();
+        var r = await db.FindAsync<RecebimentoDb>(id);
+        if (r is null) return;
+
+        r.Status = string.IsNullOrWhiteSpace(novoStatus) ? "Pendente" : novoStatus.Trim();
+        await db.UpdateAsync(r);
     }
 
     // ---------- Backup & Restauração ----------
@@ -314,7 +448,6 @@ public class LocalDataService
         catch { }
     }
 
-    // Cria uma cópia consistente do banco SEM fechar a conexão do app
     public async Task<string> CriarBackupAsync()
     {
         LimparTemporarios("backup-agendaboa-");
@@ -329,7 +462,6 @@ public class LocalDataService
         }
         catch
         {
-            // plano B: fecha o banco, copia o arquivo e deixa o app reabrir sozinho
             await FecharBancoAsync();
             File.Copy(Caminho, destino, overwrite: true);
             await DbAsync();
@@ -342,7 +474,6 @@ public class LocalDataService
         return destino;
     }
 
-    // Confere se o arquivo é mesmo um banco do Agenda Boa. Devolve null se estiver tudo certo.
     private static string? ValidarBanco(string caminho)
     {
         try
@@ -365,8 +496,6 @@ public class LocalDataService
                 if (!string.Equals(integridade, "ok", StringComparison.OrdinalIgnoreCase))
                     return "O arquivo de backup está danificado.";
 
-                // Tabelas que só existem no Agenda Boa (impede restaurar o backup de outro app).
-                // Tabelas criadas no futuro não entram aqui, para backups antigos continuarem valendo.
                 var tabelas = conn.ExecuteScalar<int>(
                     "SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN ('ClienteDb','ServicoDb','PecaDb','CompromissoDb')");
                 if (tabelas < 4)
@@ -389,30 +518,25 @@ public class LocalDataService
 
         try
         {
-            // 1) copia o arquivo escolhido para um lugar seguro do app
             using (var origem = await arquivo.OpenReadAsync())
             using (var destino = File.Create(temp))
             {
                 await origem.CopyToAsync(destino);
             }
 
-            // 2) confere se é um backup válido ANTES de mexer nos dados atuais
             var erro = ValidarBanco(temp);
             if (erro is not null) return (false, erro);
 
-            // 3) guarda uma cópia dos dados atuais (para desfazer se algo falhar)
             await FecharBancoAsync();
             var tinhaBanco = File.Exists(Caminho);
             if (tinhaBanco) File.Copy(Caminho, seguranca, overwrite: true);
 
-            // 4) troca o banco
             foreach (var extra in new[] { "-wal", "-shm", "-journal" })
             {
                 try { File.Delete(Caminho + extra); } catch { }
             }
             File.Copy(temp, Caminho, overwrite: true);
 
-            // 5) reabre (cria qualquer tabela nova que o backup antigo não tenha)
             try
             {
                 await DbAsync();

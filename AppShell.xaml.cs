@@ -9,16 +9,26 @@ public partial class AppShell : Shell
         InitializeComponent();
 
         Routing.RegisterRoute("pedidos", typeof(PedidosPreferenciasPage));   // tela principal (Preferências)
+        Routing.RegisterRoute(nameof(PedidosPreferenciasPage), typeof(PedidosPreferenciasPage));
         Routing.RegisterRoute("listapedidos", typeof(PedidosPage));          // lista de pedidos
+        Routing.RegisterRoute(nameof(PedidosPage), typeof(PedidosPage));
         Routing.RegisterRoute("agenda", typeof(AgendaPage));
         Routing.RegisterRoute("financeiro", typeof(FinanceiroPage));
         Routing.RegisterRoute("clientes", typeof(ClientesPage));
         Routing.RegisterRoute("servicos", typeof(ServicosPage));
+        Routing.RegisterRoute(nameof(ServicosPage), typeof(ServicosPage));
         Routing.RegisterRoute("pecas", typeof(PecasPage));
+        Routing.RegisterRoute(nameof(PecasPage), typeof(PecasPage));
         Routing.RegisterRoute("pecasservicos", typeof(PecasServicosPage));
         Routing.RegisterRoute("configuracoes", typeof(ConfiguracoesPage));
         Routing.RegisterRoute("aparencia", typeof(AparenciaPage));
         Routing.RegisterRoute(nameof(NovoClientePage), typeof(NovoClientePage));
+        Routing.RegisterRoute(nameof(CriarPedidoPage), typeof(CriarPedidoPage));
+        Routing.RegisterRoute(nameof(ServicosPedidoPage), typeof(ServicosPedidoPage));
+        Routing.RegisterRoute(nameof(ServicosPage), typeof(ServicosPage));
+        Routing.RegisterRoute(nameof(PecasPedidoPage), typeof(PecasPedidoPage));
+        Routing.RegisterRoute(nameof(CatalogoPecaPage), typeof(CatalogoPecaPage));
+        Routing.RegisterRoute(nameof(DetalhePedidoPage), typeof(DetalhePedidoPage));
 
         (string icone, string texto, string rota)[] prefs =
         {
@@ -29,11 +39,13 @@ public partial class AppShell : Shell
             ("📦", "Peças & serviços", "pecasservicos"),
             ("👤", "Clientes", "clientes"),
         };
+
         (string icone, string texto, string rota)[] outros =
         {
             ("⚙️", "Outras configurações", "configuracoes"),
             ("🌙", "Modo escuro", "aparencia")
         };
+
         foreach (var p in prefs) menuPreferencias.Children.Add(Linha(p.icone, p.texto, p.rota));
         foreach (var o in outros) menuOutros.Children.Add(Linha(o.icone, o.texto, o.rota));
     }

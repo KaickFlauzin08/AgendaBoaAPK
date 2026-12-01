@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
+             xmlns:m="clr-namespace:AgendaBoaAPK.Models"
              x:Class="AgendaBoaAPK.Views.PedidosPage"
              Title="Pedidos"
              BackgroundColor="{DynamicResource CorFundoPagina}">
@@ -10,78 +11,144 @@
         <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,3" BackgroundColor="{DynamicResource CorFundoPagina}">
             <Label x:Name="abaTodosTxt" Text="Todos os pedidos" FontSize="17" HorizontalOptions="Center" Margin="0,14"
                    TextColor="{DynamicResource CorPrimaria}" FontAttributes="Bold">
-                <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnAbaTodos" /></Label.GestureRecognizers>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAbaTodos" />
+                </Label.GestureRecognizers>
             </Label>
             <Label x:Name="abaStatusTxt" Grid.Column="1" Text="Pedidos por status" FontSize="17" HorizontalOptions="Center" Margin="0,14"
                    TextColor="{DynamicResource CorCinza}">
-                <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnAbaStatus" /></Label.GestureRecognizers>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAbaStatus" />
+                </Label.GestureRecognizers>
             </Label>
             <BoxView x:Name="linhaTodos" Grid.Row="1" Color="{DynamicResource CorPrimaria}" />
             <BoxView x:Name="linhaStatus" Grid.Row="1" Grid.Column="1" Color="Transparent" />
         </Grid>
 
-        <c:EmptyStateView x:Name="abaTodos" Grid.Row="1" Icone="📝" Titulo="Comece salvando um pedido" Subtitulo="Organize seu negócio aqui!" />
+        <Grid x:Name="abaTodos" Grid.Row="1">
+            <c:EmptyStateView x:Name="vazioTodos" Icone="📝" Titulo="Comece salvando um pedido" Subtitulo="Organize seu negócio aqui!" />
+
+            <CollectionView x:Name="listaPedidos" IsVisible="False" Margin="16,12,16,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:PedidoItem">
+                        <Border BackgroundColor="{DynamicResource CorCartao}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,12" Margin="0,0,0,10">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPedidoTocado" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4">
+                                <Label Text="{Binding ClienteNome}" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" LineBreakMode="TailTruncation" />
+                                <Label Grid.Column="1" Text="{Binding ValorFormatado}" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}" />
+
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Descricao}" FontSize="15" TextColor="{DynamicResource CorCinza}" LineBreakMode="TailTruncation" />
+
+                                <Label Grid.Row="2" Text="{Binding DataFormatada}" FontSize="13" TextColor="{DynamicResource CorCinza}" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Status}" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
 
         <ScrollView x:Name="abaStatus" Grid.Row="1" IsVisible="False">
             <VerticalStackLayout Padding="30,0,20,0">
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Pendente" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🟠  Pendente" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntPendente" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Aguardando aprovação" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🟠  Aguardando aprovação" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntAguardandoAprovacao" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Aprovado" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🔵  Aprovado" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntAprovado" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Em andamento" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🔵  Em andamento" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntEmAndamento" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Aguardando pagamento" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🔵  Aguardando pagamento" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntAguardandoPagamento" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Enviado" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🔵  Enviado" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntEnviado" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Concluído" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🟢  Concluído" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntConcluido" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Garantia" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🟢  Garantia" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntGarantia" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
+
                 <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,17" ColumnSpacing="10">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltrarPorStatus" CommandParameter="Cancelado" />
+                    </Grid.GestureRecognizers>
                     <Label Text="🔴  Cancelado" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                    <Label Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Label x:Name="cntCancelado" Grid.Column="1" Text="0" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                     <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
                 </Grid>
                 <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" />
             </VerticalStackLayout>
         </ScrollView>
+
         <Border Grid.Row="2" Style="{StaticResource BarraInferior}">
-            <Button Text="📝  novo pedido" Style="{StaticResource BotaoPrincipal}" />
+            <Button Text="📝  novo pedido" Style="{StaticResource BotaoPrincipal}" Clicked="OnNovoPedido" />
         </Border>
     </Grid>
 </ContentPage>

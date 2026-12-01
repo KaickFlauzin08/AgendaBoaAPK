@@ -156,7 +156,7 @@
             </VerticalStackLayout>
         </ScrollView>
         <Border Grid.Row="1" Style="{StaticResource BarraInferior}">
-            <Button Text="📋  Criar novo pedido" Style="{StaticResource BotaoPrincipal}" />
+            <Button Text="📋  Criar novo pedido" Style="{StaticResource BotaoPrincipal}" Clicked="OnNovoPedido" />
         </Border>
     </Grid>
 </ContentPage>

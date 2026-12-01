@@ -29,9 +29,14 @@
                         <Label x:Name="lblNumero" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
                         <Label x:Name="lblData" FontSize="19" TextColor="{DynamicResource CorCinza}" />
                     </VerticalStackLayout>
-                    <Label Grid.Column="1" Text="✏️" FontSize="28" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="✏️" FontSize="28" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEditarNumero" />
+                        </Label.GestureRecognizers>
+                    </Label>
                 </Grid>
 
+                <!-- Cliente -->
                 <Border Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="16,0" HeightRequest="56">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="6" />
@@ -39,15 +44,18 @@
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnCliente" />
                     </Border.GestureRecognizers>
-                    <Label Text="Selecione ou adicione um cliente" FontSize="18" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
+                    <Label x:Name="lblCliente" Text="Selecione ou adicione um cliente" FontSize="18" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
                 </Border>
+
+                <!-- Referência -->
                 <Border Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="16,0" HeightRequest="56">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="6" />
                     </Border.StrokeShape>
-                    <Entry Placeholder="Referência" FontSize="18" PlaceholderColor="#6B6B76" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    <Entry x:Name="txtReferencia" Placeholder="Referência" FontSize="18" PlaceholderColor="#6B6B76" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                 </Border>
 
+                <!-- Compromissos -->
                 <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
                     <Label Text="Compromissos" FontSize="30" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                     <Border Grid.Column="1" BackgroundColor="{DynamicResource CorBadgeFundo}" Stroke="Transparent" WidthRequest="40" HeightRequest="40">
@@ -60,20 +68,39 @@
                         <Label x:Name="setaCompromissos" Text="˄" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                 </Grid>
-                <VerticalStackLayout x:Name="corpoCompromissos" Spacing="4">
+
+                <VerticalStackLayout x:Name="corpoCompromissos" Spacing="6">
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="📅" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Marcar compromisso" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Marcar compromisso" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleCompromisso" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+
+                    <Grid x:Name="painelCompromisso" IsVisible="False" ColumnDefinitions="*,*" ColumnSpacing="10" Padding="0,4">
+                        <Border Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6" />
+                            </Border.StrokeShape>
+                            <DatePicker x:Name="dpCompromisso" Format="dd/MM/yyyy" TextColor="{DynamicResource CorTexto}" />
+                        </Border>
+                        <Border Grid.Column="1" Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6" />
+                            </Border.StrokeShape>
+                            <TimePicker x:Name="tpCompromisso" Format="HH:mm" TextColor="{DynamicResource CorTexto}" />
+                        </Border>
+                    </Grid>
                 </VerticalStackLayout>
+
+                <!-- Pedido -->
                 <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
                     <Label Text="Pedido" FontSize="30" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                     <Border Grid.Column="1" BackgroundColor="{DynamicResource CorBadgeFundo}" Stroke="Transparent" WidthRequest="40" HeightRequest="40">
@@ -86,77 +113,116 @@
                         <Label x:Name="setaPedido" Text="˄" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                 </Grid>
-                <VerticalStackLayout x:Name="corpoPedido" Spacing="4">
+
+                <VerticalStackLayout x:Name="corpoPedido" Spacing="6">
+                    <!-- Serviços -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="📋" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Serviços" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Serviços" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAddServico" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+                    <VerticalStackLayout x:Name="listaServicos" Spacing="4" />
+
+                    <!-- Peças -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="📦" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Peças" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Peças" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAddPeca" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+                    <VerticalStackLayout x:Name="listaPecas" Spacing="4" />
+
+                    <!-- Desconto -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="🏷️" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Desconto" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Desconto" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleDesconto" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+                    <Border x:Name="painelDesconto" IsVisible="False" Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="12,0" HeightRequest="50">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtDesconto" Placeholder="Valor do desconto (R$)" Keyboard="Numeric" TextChanged="OnValorAlterado" TextColor="{DynamicResource CorTexto}" />
+                    </Border>
+
+                    <!-- Taxa de entrega -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="🚚" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Taxa de entrega" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Taxa de entrega" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleEntrega" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+                    <Border x:Name="painelEntrega" IsVisible="False" Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="12,0" HeightRequest="50">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtEntrega" Placeholder="Taxa de entrega (R$)" Keyboard="Numeric" TextChanged="OnValorAlterado" TextColor="{DynamicResource CorTexto}" />
+                    </Border>
+
+                    <!-- Outras taxas -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="💲" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Outras taxas" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Outras taxas" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleOutrasTaxas" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+                    <Border x:Name="painelOutrasTaxas" IsVisible="False" Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="12,0" HeightRequest="50">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtOutrasTaxas" Placeholder="Outras taxas (R$)" Keyboard="Numeric" TextChanged="OnValorAlterado" TextColor="{DynamicResource CorTexto}" />
+                    </Border>
+
+                    <!-- Total -->
                     <Border BackgroundColor="{DynamicResource CorCartao}" Stroke="Transparent" Padding="16,16" Margin="0,8,0,0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="6" />
                         </Border.StrokeShape>
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="Total" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                            <Label x:Name="lblTotal" Grid.Column="1" Text="R$ 0,00" FontSize="19" TextColor="{DynamicResource CorTexto}" />
+                            <Label x:Name="lblTotal" Grid.Column="1" Text="R$ 0,00" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
                         </Grid>
                     </Border>
                 </VerticalStackLayout>
+
+                <!-- Detalhes -->
                 <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
                     <Label Text="Detalhes" FontSize="30" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                     <Border Grid.Column="1" BackgroundColor="{DynamicResource CorBadgeFundo}" Stroke="Transparent" WidthRequest="40" HeightRequest="40">
@@ -169,118 +235,100 @@
                         <Label x:Name="setaDetalhes" Text="˄" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
                     </Border>
                 </Grid>
-                <VerticalStackLayout x:Name="corpoDetalhes" Spacing="4">
+
+                <VerticalStackLayout x:Name="corpoDetalhes" Spacing="6">
+                    <!-- Condições de pagamento -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="💳" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Condições de pagamento" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Condições de pagamento" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleCondicoes" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+                    <Border x:Name="painelCondicoes" IsVisible="False" Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="12,0" HeightRequest="50">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtCondicoes" Placeholder="Ex.: À vista, 30 dias" TextColor="{DynamicResource CorTexto}" />
+                    </Border>
+
+                    <!-- Meios de pagamento -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMeioPagamento" />
+                        </Grid.GestureRecognizers>
                         <Label Text="💲" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <VerticalStackLayout Spacing="0">
-                                <Label Text="Meios de pagamento" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                                <Label Text="Boleto, transferência bancária, dinheiro, cheque, cartão, Pix" FontSize="17" TextColor="{DynamicResource CorCinza}" LineBreakMode="TailTruncation" />
-                            </VerticalStackLayout>
-                        </Grid>
+                        <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                            <Label Text="Meios de pagamento" FontSize="19" TextColor="{DynamicResource CorTexto}" />
+                            <Label x:Name="lblMeioPagamento" Text="Boleto, transferência bancária, dinheiro, cheque, cartão, Pix" FontSize="17" TextColor="{DynamicResource CorCinza}" LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
                         <Label Grid.Column="2" Text="›" FontSize="30" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
                     </Grid>
+
+                    <!-- Garantia -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="🛡️" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Garantia" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Garantia" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleGarantia" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
+                    <Border x:Name="painelGarantia" IsVisible="False" Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="12,0" HeightRequest="50">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtGarantia" Placeholder="Ex.: 90 dias" TextColor="{DynamicResource CorTexto}" />
+                    </Border>
+
+                    <!-- Anotações -->
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
                         <Label Text="📄" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Cláusulas contratuais" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
-                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
-                            <Border BackgroundColor="#5B54C4" Stroke="Transparent" Padding="14,7">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="6" />
-                                </Border.StrokeShape>
-                                <Label Text="👑 Top" TextColor="White" FontSize="15" />
-                            </Border>
-                        </HorizontalStackLayout>
-                    </Grid>
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
-                        <Label Text="📄" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Informações adicionais" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
+                        <Label Grid.Column="1" Text="Anotações" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="19" />
                             </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnToggleAnotacoes" />
+                            </Border.GestureRecognizers>
                             <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
                     </Grid>
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
-                        <Label Text="📄" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Anotações" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
-                        <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="19" />
-                            </Border.StrokeShape>
-                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-                    </Grid>
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
-                        <Label Text="📄" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Relatório" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
-                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
-                            <Border BackgroundColor="#B98BD9" Stroke="Transparent" Padding="14,7">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="6" />
-                                </Border.StrokeShape>
-                                <Label Text="🚀 Pro" TextColor="White" FontSize="15" />
-                            </Border>
-                        </HorizontalStackLayout>
-                    </Grid>
+                    <Border x:Name="painelAnotacoes" IsVisible="False" Stroke="#9A9AA5" StrokeThickness="1" BackgroundColor="{DynamicResource CorCartao}" Padding="12,6" HeightRequest="90">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Editor x:Name="txtAnotacoes" Placeholder="Anotações do pedido" TextColor="{DynamicResource CorTexto}" AutoSize="Disabled" />
+                    </Border>
                 </VerticalStackLayout>
+
+                <!-- Fotos -->
                 <Grid ColumnDefinitions="*,Auto" Margin="0,18,0,4">
                     <Label Text="Fotos" FontSize="30" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                 </Grid>
-                <VerticalStackLayout x:Name="corpoFotos" Spacing="4">
+
+                <VerticalStackLayout x:Name="corpoFotos" Spacing="6">
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="0,10">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnInserirFoto" />
+                        </Grid.GestureRecognizers>
                         <Label Text="🖼️" FontSize="24" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" WidthRequest="30" />
-                        <Grid Grid.Column="1" VerticalOptions="Center">
-                            <Label Text="Inserir foto" FontSize="19" TextColor="{DynamicResource CorTexto}" />
-                        </Grid>
-                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
-                            <Border BackgroundColor="#B98BD9" Stroke="Transparent" Padding="14,7">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="6" />
-                                </Border.StrokeShape>
-                                <Label Text="🚀 Pro" TextColor="White" FontSize="15" />
-                            </Border>
-                            <Border BackgroundColor="#5B54C4" Stroke="Transparent" Padding="14,7">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="6" />
-                                </Border.StrokeShape>
-                                <Label Text="👑 Top" TextColor="White" FontSize="15" />
-                            </Border>
-                        </HorizontalStackLayout>
+                        <Label x:Name="lblFoto" Grid.Column="1" Text="Inserir foto" FontSize="19" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="+" FontSize="24" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
                     </Grid>
+                    <Image x:Name="imgFotoPreview" IsVisible="False" HeightRequest="180" Aspect="AspectFill" />
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
@@ -290,5 +338,36 @@
             <Button Text="salvar pedido" BackgroundColor="{DynamicResource CorBotaoPrincipal}" TextColor="White" FontSize="18"
                     CornerRadius="8" HeightRequest="52" Clicked="OnSalvar" />
         </Border>
+
+        <!-- Modal: Qual é a situação do pedido? -->
+        <Grid x:Name="painelSituacaoPedido" Grid.RowSpan="3" IsVisible="False" BackgroundColor="#99000000" RowDefinitions="*,Auto">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnFecharSituacaoPedido" />
+            </Grid.GestureRecognizers>
+
+            <Border Grid.Row="1" BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="Transparent" Padding="18,16,18,22">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22,22,0,0" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4">
+                        <Label Text="Qual é a situação do pedido?" FontSize="20" FontAttributes="Bold"
+                               TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="✕" FontSize="22" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" Padding="6,2">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnFecharSituacaoPedido" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <VerticalStackLayout x:Name="listaSituacoesPedido" Spacing="4" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
     </Grid>
 </ContentPage>

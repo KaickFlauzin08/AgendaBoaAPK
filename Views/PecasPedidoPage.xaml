@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:v="clr-namespace:AgendaBoaAPK.Views"
+             x:Class="AgendaBoaAPK.Views.PecasPedidoPage"
+             Title="peças do pedido"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{DynamicResource CorFundoPagina}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Grid Grid.Row="0" Padding="16,14" ColumnDefinitions="Auto,*,Auto" BackgroundColor="{DynamicResource CorFundoPagina}">
+            <Label Text="‹" FontSize="32" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVoltar" />
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Grid.Column="1" Text="peças do pedido" FontSize="19" FontAttributes="Bold"
+                   TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+            <Label Grid.Column="2" Text="    " />
+        </Grid>
+
+        <Grid Grid.Row="1" Padding="14,8">
+            <Label x:Name="lblVazio" Text="Nenhuma peça adicionada ainda. Toque em adicionar peças."
+                   FontSize="15" TextColor="{DynamicResource CorCinza}" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" />
+
+            <CollectionView x:Name="listaItensPedido">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="v:PecasPedidoPage+PecaDoPedidoItem">
+                        <Border BackgroundColor="{DynamicResource CorCartao}" Stroke="Transparent" Padding="16,16" Margin="0,0,0,12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout Spacing="14">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Nome}" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                                    <Label Text="{Binding Descricao}" FontSize="15" TextColor="{DynamicResource CorCinza}" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                    <Grid RowDefinitions="Auto,Auto">
+                                        <Border Grid.Row="1" Stroke="#8C87A0" StrokeThickness="1" BackgroundColor="Transparent" HeightRequest="50" Padding="12,0">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="8" />
+                                            </Border.StrokeShape>
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <Entry Text="{Binding AlturaTexto}" Keyboard="Numeric" TextColor="{DynamicResource CorTexto}"
+                                                       FontSize="16" VerticalOptions="Center" Completed="OnDimensaoAlterada" Unfocused="OnDimensaoAlterada" />
+                                                <Label Grid.Column="1" Text="×" FontSize="18" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" Padding="6,0,2,0">
+                                                    <Label.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnLimparAltura" CommandParameter="{Binding .}" />
+                                                    </Label.GestureRecognizers>
+                                                </Label>
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.RowSpan="2" BackgroundColor="{DynamicResource CorCartao}" Stroke="Transparent"
+                                                Padding="6,0" Margin="10,-8,0,0" HorizontalOptions="Start" VerticalOptions="Start">
+                                            <Label Text="altura" FontSize="13" TextColor="{DynamicResource CorTexto}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <Grid Grid.Column="1" RowDefinitions="Auto,Auto">
+                                        <Border Grid.Row="1" Stroke="#8C87A0" StrokeThickness="1" BackgroundColor="Transparent" HeightRequest="50" Padding="12,0">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="8" />
+                                            </Border.StrokeShape>
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <Entry Text="{Binding LarguraTexto}" Keyboard="Numeric" TextColor="{DynamicResource CorTexto}"
+                                                       FontSize="16" VerticalOptions="Center" Completed="OnDimensaoAlterada" Unfocused="OnDimensaoAlterada" />
+                                                <Label Grid.Column="1" Text="×" FontSize="18" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" Padding="6,0,2,0">
+                                                    <Label.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="OnLimparLargura" CommandParameter="{Binding .}" />
+                                                    </Label.GestureRecognizers>
+                                                </Label>
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.RowSpan="2" BackgroundColor="{DynamicResource CorCartao}" Stroke="Transparent"
+                                                Padding="6,0" Margin="10,-8,0,0" HorizontalOptions="Start" VerticalOptions="Start">
+                                            <Label Text="largura" FontSize="13" TextColor="{DynamicResource CorTexto}" />
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                    <Grid RowDefinitions="*,Auto">
+                                        <Border Grid.RowSpan="2" Stroke="#8C87A0" StrokeThickness="1" BackgroundColor="Transparent" HeightRequest="50" Padding="12,0">
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="8" />
+                                            </Border.StrokeShape>
+                                            <Label Text="{Binding PrecoFormatado}" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                                        </Border>
+                                        <Border Grid.Row="1" BackgroundColor="{DynamicResource CorCartao}" Stroke="Transparent" Padding="6,0" Margin="0,0,10,-7"
+                                                HorizontalOptions="End" VerticalOptions="End">
+                                            <Label Text="{Binding UnidadeTexto}" FontSize="13" TextColor="{DynamicResource CorTexto}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <Border Grid.Column="1" Stroke="#8C87A0" StrokeThickness="1" BackgroundColor="Transparent" HeightRequest="50" Padding="10,0">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="8" />
+                                        </Border.StrokeShape>
+                                        <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+                                            <Border BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="28" HeightRequest="28">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="6" />
+                                                </Border.StrokeShape>
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnDiminuirQtd" CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                <Label Text="−" TextColor="White" FontSize="17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                            </Border>
+
+                                            <Label Grid.Column="1" Text="{Binding QuantidadeTexto}" FontSize="16"
+                                                   TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+
+                                            <Border Grid.Column="2" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent" WidthRequest="28" HeightRequest="28">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="6" />
+                                                </Border.StrokeShape>
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnAumentarQtd" CommandParameter="{Binding .}" />
+                                                </Border.GestureRecognizers>
+                                                <Label Text="+" TextColor="White" FontSize="17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <Label Text="🗑️" FontSize="20" TextColor="#D9534F" VerticalOptions="Center" Padding="2,2">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnRemoverItem" CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+
+                                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="1">
+                                        <Label Text="Valor" FontSize="14" TextColor="{DynamicResource CorCinza}" HorizontalOptions="End" />
+                                        <Label Text="{Binding ValorTotalFormatado}" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" HorizontalOptions="End" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="2" Padding="16,8,16,16" Spacing="12" BackgroundColor="{DynamicResource CorFundoPagina}">
+            <Label x:Name="lblSubtotal" Text="Subtotal: R$ 0,00" FontSize="15" TextColor="{DynamicResource CorCinza}" HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Text="adicionar peças" BackgroundColor="{DynamicResource CorFundoPagina}" TextColor="{DynamicResource CorPrimaria}"
+                        BorderColor="{DynamicResource CorPrimaria}" BorderWidth="1.5" CornerRadius="8" HeightRequest="50" Clicked="OnAdicionarPecas" />
+
+                <Button x:Name="btnSalvar" Grid.Column="1" Text="salvar" BackgroundColor="{DynamicResource CorBotaoPrincipal}"
+                        TextColor="White" CornerRadius="8" HeightRequest="50" Clicked="OnSalvar" />
+            </Grid>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
