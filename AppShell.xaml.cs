@@ -33,7 +33,6 @@ public partial class AppShell : Shell
         (string icone, string texto, string rota)[] prefs =
         {
             ("📋", "Pedidos", "pedidos"),
-            ("📄", "Documentos", ""),
             ("💲", "Finanças & pagamentos", "financeiro"),
             ("📅", "Agenda", "agenda"),
             ("📦", "Peças & serviços", "pecasservicos"),

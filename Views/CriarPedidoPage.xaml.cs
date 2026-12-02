@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using AgendaBoaAPK.Services;
 using AgendaBoaAPK.ViewModels;
 using Microsoft.Maui.Controls.Shapes;
@@ -8,6 +9,9 @@ namespace AgendaBoaAPK.Views;
 public partial class CriarPedidoPage : ContentPage, IQueryAttributable
 {
     private readonly record struct SituacaoOpcao(string Nome, Color Cor);
+
+    private const string ChaveSituacoesAtivasPrefs = "AgendaBoa_SituacoesPedidoAtivas_v1";
+    private const string ChaveItensCustomStatusPrefs = "AgendaBoa_PedidosPref_CustomItens_v1_status";
 
     private static readonly SituacaoOpcao[] SituacoesPedido =
     [
@@ -51,6 +55,67 @@ public partial class CriarPedidoPage : ContentPage, IQueryAttributable
         }
     }
 
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        MontarListaSituacoes();
+    }
+
+    private List<SituacaoOpcao> ObterTodasSituacoes()
+    {
+        var resultado = new List<SituacaoOpcao>(SituacoesPedido);
+        var extras = new List<string>();
+
+        try
+        {
+            var ativosJson = Preferences.Default.Get(ChaveSituacoesAtivasPrefs, string.Empty);
+            if (!string.IsNullOrWhiteSpace(ativosJson))
+            {
+                var ativos = JsonSerializer.Deserialize<List<string>>(ativosJson);
+                if (ativos is not null)
+                    extras.AddRange(ativos.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()));
+            }
+        }
+        catch
+        {
+            // ignora falha de leitura de preferências
+        }
+
+        try
+        {
+            var customJson = Preferences.Default.Get(ChaveItensCustomStatusPrefs, string.Empty);
+            if (!string.IsNullOrWhiteSpace(customJson))
+            {
+                using var doc = JsonDocument.Parse(customJson);
+                if (doc.RootElement.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var el in doc.RootElement.EnumerateArray())
+                    {
+                        var marcado = !el.TryGetProperty("Marcado", out var propMarcado) || propMarcado.GetBoolean();
+                        if (marcado && el.TryGetProperty("Texto", out var propTexto))
+                        {
+                            var nome = propTexto.GetString()?.Trim();
+                            if (!string.IsNullOrWhiteSpace(nome))
+                                extras.Add(nome);
+                        }
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // ignora falha de leitura de itens personalizados
+        }
+
+        foreach (var nomeExtra in extras.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (!resultado.Any(x => string.Equals(x.Nome, nomeExtra, StringComparison.OrdinalIgnoreCase)))
+                resultado.Add(new SituacaoOpcao(nomeExtra, Color.FromArgb("#5B55B8")));
+        }
+
+        return resultado;
+    }
+
     private void MontarListaSituacoes()
     {
         if (this.FindByName("listaSituacoesPedido") is not VerticalStackLayout container) return;
@@ -58,7 +123,9 @@ public partial class CriarPedidoPage : ContentPage, IQueryAttributable
         container.Children.Clear();
         _linhasSituacao.Clear();
 
-        foreach (var op in SituacoesPedido)
+        var opcoes = ObterTodasSituacoes();
+
+        foreach (var op in opcoes)
         {
             var bolinha = new Border
             {
@@ -112,7 +179,7 @@ public partial class CriarPedidoPage : ContentPage, IQueryAttributable
 
         foreach (var par in _linhasSituacao)
         {
-            var selecionada = string.Equals(par.Key, _situacaoSelecionada, StringComparison.Ordinal);
+            var selecionada = string.Equals(par.Key, _situacaoSelecionada, StringComparison.OrdinalIgnoreCase);
             par.Value.BackgroundColor = selecionada ? destaque : Colors.Transparent;
         }
     }
@@ -339,7 +406,7 @@ public partial class CriarPedidoPage : ContentPage, IQueryAttributable
 
     private void OnSalvar(object? sender, EventArgs e)
     {
-        AtualizarDestaqueSituacao();
+        MontarListaSituacoes();
         if (this.FindByName("painelSituacaoPedido") is View painel)
             painel.IsVisible = true;
     }

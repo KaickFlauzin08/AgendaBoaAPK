@@ -36,16 +36,6 @@
                         </Grid>
                     </Border>
 
-                    <Border Grid.Column="1" BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorPrimaria}"
-                            StrokeThickness="1.2" WidthRequest="48" HeightRequest="48">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="8" />
-                        </Border.StrokeShape>
-                        <Border.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnOrdenar" />
-                        </Border.GestureRecognizers>
-                        <Label Text="⇅" FontSize="20" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
-                    </Border>
                 </Grid>
 
                 <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorPrimaria}"
@@ -67,9 +57,6 @@
                         </Border>
                     </Grid>
                 </Border>
-
-                <Label x:Name="lblVazio" IsVisible="False" Text="Nenhuma peça cadastrada no catálogo ainda. Toque em cadastrar peça."
-                       FontSize="15" TextColor="{DynamicResource CorCinza}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,24,0,0" />
 
                 <VerticalStackLayout x:Name="listaPecasCatalogo" Spacing="12" BindableLayout.ItemsSource="{Binding PecasExibidas}">
                     <BindableLayout.ItemTemplate>

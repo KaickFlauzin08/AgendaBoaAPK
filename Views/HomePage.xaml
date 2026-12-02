@@ -4,159 +4,387 @@
              xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
              x:Class="AgendaBoaAPK.Views.HomePage"
              Title="Início"
-             BackgroundColor="{DynamicResource CorFundoPagina}">   
+             BackgroundColor="{DynamicResource CorFundoPagina}">
 
-    <Grid RowDefinitions="*,Auto">
-        <ScrollView>
-            <VerticalStackLayout Padding="16" Spacing="20">
-                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="14">
-                    <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="0">
-                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="pedidos" /></Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="14">
-                            <Border BackgroundColor="#8E86E0" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
-                                <Label Text="📋" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-                            <Label Text="Pedidos" FontSize="16" TextColor="{DynamicResource CorTexto}" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="1">
-                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="agenda" /></Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="14">
-                            <Border BackgroundColor="#4FD1D1" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
-                                <Label Text="📅" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-                            <Label Text="Agenda" FontSize="16" TextColor="{DynamicResource CorTexto}" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Cartao}" Grid.Row="1" Grid.Column="0">
-                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" /></Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="14">
-                            <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
-                                <Label Text="💲" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-                            <Label Text="Financeiro" FontSize="16" TextColor="{DynamicResource CorTexto}" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Cartao}" Grid.Row="1" Grid.Column="1">
-                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="clientes" /></Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="14">
-                            <Border BackgroundColor="#F0A93B" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
-                                <Label Text="👤" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-                            <Label Text="Clientes" FontSize="16" TextColor="{DynamicResource CorTexto}" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Cartao}" Grid.Row="2" Grid.Column="0">
-                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="pecas" /></Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="14">
-                            <Border BackgroundColor="#6B9BEA" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
-                                <Label Text="📦" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-                            <Label Text="Peças &amp; estoque" FontSize="16" TextColor="{DynamicResource CorTexto}" />
-                        </VerticalStackLayout>
-                    </Border>
-                    <Border Style="{StaticResource Cartao}" Grid.Row="2" Grid.Column="1">
-                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="servicos" /></Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="14">
-                            <Border BackgroundColor="#6B9BEA" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
-                                <Label Text="✂️" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-                            <Label Text="Serviços" FontSize="16" TextColor="{DynamicResource CorTexto}" />
-                        </VerticalStackLayout>
-                    </Border>
-                </Grid>
+    <Grid>
 
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="ATALHOS" TextColor="{DynamicResource CorCinza}" FontAttributes="Bold" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="⚙" FontSize="24" TextColor="{DynamicResource CorCinza}" />
-                </Grid>
-                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="0,-8,0,0">
-                    <HorizontalStackLayout Spacing="12">
-                        <Border Style="{StaticResource Cartao}" WidthRequest="132">
-                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="pedidos" /></Border.GestureRecognizers>
-                            <VerticalStackLayout Spacing="12">
-                                <Border BackgroundColor="#8E86E0" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
-                                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
-                                    <Label Text="📋" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
-                                </Border>
-                                <Label Text="Criar novo pedido" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Style="{StaticResource Cartao}" WidthRequest="132">
-                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" /></Border.GestureRecognizers>
-                            <VerticalStackLayout Spacing="12">
-                                <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
-                                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
-                                    <Label Text="👛" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
-                                </Border>
-                                <Label Text="Novo recebimento" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Style="{StaticResource Cartao}" WidthRequest="132">
-                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="agenda" /></Border.GestureRecognizers>
-                            <VerticalStackLayout Spacing="12">
-                                <Border BackgroundColor="#4FD1D1" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
-                                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
-                                    <Label Text="📅" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
-                                </Border>
-                                <Label Text="Novo compromisso" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Style="{StaticResource Cartao}" WidthRequest="132">
-                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" /></Border.GestureRecognizers>
-                            <VerticalStackLayout Spacing="12">
-                                <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
-                                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
-                                    <Label Text="🧾" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
-                                </Border>
-                                <Label Text="Novo custo" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Style="{StaticResource Cartao}" WidthRequest="132">
-                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" /></Border.GestureRecognizers>
-                            <VerticalStackLayout Spacing="12">
-                                <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
-                                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
-                                    <Label Text="🧾" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
-                                </Border>
-                                <Label Text="Emitir recibo" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Style="{StaticResource Cartao}" WidthRequest="132">
-                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnIr" CommandParameter="clientes" /></Border.GestureRecognizers>
-                            <VerticalStackLayout Spacing="12">
-                                <Border BackgroundColor="#F0A93B" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
-                                    <Border.StrokeShape><RoundRectangle CornerRadius="9" /></Border.StrokeShape>
-                                    <Label Text="👤" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
-                                </Border>
-                                <Label Text="Novo cliente" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
-                            </VerticalStackLayout>
-                        </Border>
-                    </HorizontalStackLayout>
-                </ScrollView>
+        <!-- ================= SEU LAYOUT ORIGINAL PRESERVADO ================= -->
+        <Grid RowDefinitions="*,Auto">
+            <ScrollView>
+                <VerticalStackLayout Padding="16" Spacing="20">
 
-                <Border Style="{StaticResource Cartao}">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="4">
-                            <Label Text="RESUMO" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
-                            <Label Text="Adicione informações diárias importantes aqui" TextColor="{DynamicResource CorCinza}" />
-                        </VerticalStackLayout>
-                        <Border Grid.Column="1" BackgroundColor="#B5DD3B" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
-                            <Border.StrokeShape><RoundRectangle CornerRadius="19" /></Border.StrokeShape>
-                            <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <!-- Grade 2x3 de módulos principais -->
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+                        <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnIr" CommandParameter="pedidos" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="14">
+                                <Border BackgroundColor="#8E86E0" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="📋" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Text="Pedidos" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnIr" CommandParameter="agenda" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="14">
+                                <Border BackgroundColor="#4FD1D1" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="📅" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Text="Agenda" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Cartao}" Grid.Row="1" Grid.Column="0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="14">
+                                <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="💲" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Text="Financeiro" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Cartao}" Grid.Row="1" Grid.Column="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnIr" CommandParameter="clientes" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="14">
+                                <Border BackgroundColor="#F0A93B" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="👤" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Text="Clientes" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Cartao}" Grid.Row="2" Grid.Column="0">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnIr" CommandParameter="pecas" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="14">
+                                <Border BackgroundColor="#6B9BEA" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="📦" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Text="Peças &amp; estoque" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource Cartao}" Grid.Row="2" Grid.Column="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnIr" CommandParameter="servicos" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="14">
+                                <Border BackgroundColor="#6B9BEA" Stroke="Transparent" WidthRequest="54" HeightRequest="54" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="✂️" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Label Text="Serviços" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            </VerticalStackLayout>
                         </Border>
                     </Grid>
-                </Border>
-            </VerticalStackLayout>
-        </ScrollView>
-        <Border Grid.Row="1" Style="{StaticResource BarraInferior}">
-            <Button Text="📋  Criar novo pedido" Style="{StaticResource BotaoPrincipal}" Clicked="OnNovoPedido" />
-        </Border>
+
+                    <!-- Seção ATALHOS original -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="ATALHOS" TextColor="{DynamicResource CorCinza}" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="⚙" FontSize="24" TextColor="{DynamicResource CorCinza}" />
+                    </Grid>
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="0,-8,0,0">
+                        <HorizontalStackLayout Spacing="12">
+                            <Border Style="{StaticResource Cartao}" WidthRequest="132">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnIr" CommandParameter="pedidos" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="12">
+                                    <Border BackgroundColor="#8E86E0" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="9" />
+                                        </Border.StrokeShape>
+                                        <Label Text="📋" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Label Text="Criar novo pedido" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Style="{StaticResource Cartao}" WidthRequest="132">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="12">
+                                    <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="9" />
+                                        </Border.StrokeShape>
+                                        <Label Text="👛" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Label Text="Novo recebimento" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Style="{StaticResource Cartao}" WidthRequest="132">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnIr" CommandParameter="agenda" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="12">
+                                    <Border BackgroundColor="#4FD1D1" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="9" />
+                                        </Border.StrokeShape>
+                                        <Label Text="📅" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Label Text="Novo compromisso" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Style="{StaticResource Cartao}" WidthRequest="132">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="12">
+                                    <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="9" />
+                                        </Border.StrokeShape>
+                                        <Label Text="🧾" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Label Text="Novo custo" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Style="{StaticResource Cartao}" WidthRequest="132">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnIr" CommandParameter="financeiro" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="12">
+                                    <Border BackgroundColor="#6CCB6C" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="9" />
+                                        </Border.StrokeShape>
+                                        <Label Text="🧾" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Label Text="Emitir recibo" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Style="{StaticResource Cartao}" WidthRequest="132">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnIr" CommandParameter="clientes" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="12">
+                                    <Border BackgroundColor="#F0A93B" Stroke="Transparent" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="9" />
+                                        </Border.StrokeShape>
+                                        <Label Text="👤" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Label Text="Novo cliente" FontSize="15" LineBreakMode="WordWrap" MinimumHeightRequest="40" TextColor="{DynamicResource CorTexto}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
+                    <!-- Card RESUMO original (aparece quando não há opções selecionadas ou quando estão ocultas) -->
+                    <Border x:Name="cardResumoVazio" Style="{StaticResource Cartao}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbrirConfigResumo" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="RESUMO" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                                <Label Text="Adicione informações diárias importantes aqui" TextColor="{DynamicResource CorCinza}" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" BackgroundColor="#B5DD3B" Stroke="Transparent" WidthRequest="38" HeightRequest="38" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="19" />
+                                </Border.StrokeShape>
+                                <Label Text="+" TextColor="White" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Seção RESUMO expandida (aparece quando há opções selecionadas) -->
+                    <VerticalStackLayout x:Name="secaoResumoAtivo" IsVisible="False" Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+                            <Label Text="RESUMO"
+                                   TextColor="{DynamicResource CorCinza}"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center" />
+
+                            <Label x:Name="lblOlhoResumo"
+                                   Grid.Column="1"
+                                   Text="👁️"
+                                   FontSize="20"
+                                   TextColor="{DynamicResource CorCinza}"
+                                   VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAlternarVisibilidadeValoresResumo" />
+                                </Label.GestureRecognizers>
+                            </Label>
+
+                            <Label Grid.Column="2"
+                                   Text="🎛️"
+                                   FontSize="20"
+                                   TextColor="{DynamicResource CorCinza}"
+                                   VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAbrirConfigResumo" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+
+                        <VerticalStackLayout x:Name="containerCartoesResumo" Spacing="12" />
+
+                        <Border Style="{StaticResource Cartao}"
+                                Stroke="#4B3F99"
+                                StrokeThickness="1.2">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAtualizarResumoClicked" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="34,*,32" ColumnSpacing="12">
+                                <Border Grid.Column="0" WidthRequest="28" HeightRequest="28"
+                                        Stroke="{DynamicResource CorTexto}" StrokeThickness="1.5" BackgroundColor="Transparent"
+                                        StrokeShape="RoundRectangle 14" VerticalOptions="Center">
+                                    <Label Text="i" FontSize="14" FontAttributes="Bold"
+                                           TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="Clique aqui pra atualizar as informações"
+                                           FontSize="14.5" FontAttributes="Bold" TextColor="#3B2F87" />
+                                    <Label x:Name="lblSubtituloAtualizar"
+                                           Text="Isso levará alguns segundos."
+                                           FontSize="13.5" TextColor="{DynamicResource CorCinza}" />
+                                </VerticalStackLayout>
+
+                                <Border Grid.Column="2" WidthRequest="30" HeightRequest="30"
+                                        BackgroundColor="#F2F1F8" Stroke="Transparent"
+                                        StrokeShape="RoundRectangle 15" VerticalOptions="Center">
+                                    <Label Text="↻" FontSize="17" FontAttributes="Bold"
+                                           TextColor="#3B2F87" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border Grid.Row="1" Style="{StaticResource BarraInferior}">
+                <Button Text="📋  Criar novo pedido" Style="{StaticResource BotaoPrincipal}" Clicked="OnNovoPedido" />
+            </Border>
+        </Grid>
+
+        <!-- ================= FOLHA: ESCOLHA E REORGANIZE ================= -->
+        <Grid x:Name="painelConfigResumo"
+              IsVisible="False"
+              RowDefinitions="14,*"
+              BackgroundColor="#33000000">
+
+            <BoxView Grid.Row="0" Color="Transparent">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFecharConfigResumo" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <Border Grid.Row="1"
+                    BackgroundColor="White"
+                    Stroke="Transparent"
+                    StrokeShape="RoundRectangle 22,22,0,0"
+                    Padding="0">
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <VerticalStackLayout Grid.Row="0" Padding="22,16,20,12" Spacing="16">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="1"
+                                   Text="✕"
+                                   FontSize="24"
+                                   TextColor="#6D6C7A"
+                                   Padding="6">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnFecharConfigResumo" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+
+                        <Label Text="Escolha e reorganize"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="#23222B" />
+
+                        <HorizontalStackLayout Spacing="14">
+                            <HorizontalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSelecionarModoMostrar" />
+                            </HorizontalStackLayout.GestureRecognizers>
+                            <Border x:Name="radioMostrar"
+                                    WidthRequest="24" HeightRequest="24"
+                                    Stroke="#3D3185" StrokeThickness="2"
+                                    BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 12"
+                                    VerticalOptions="Center">
+                                <BoxView x:Name="pontoRadioMostrar"
+                                         WidthRequest="12" HeightRequest="12"
+                                         Color="#3D3185" CornerRadius="6"
+                                         HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Mostrar opções selecionadas"
+                                   FontSize="16" TextColor="#23222B" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout Spacing="14">
+                            <HorizontalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSelecionarModoOcultar" />
+                            </HorizontalStackLayout.GestureRecognizers>
+                            <Border x:Name="radioOcultar"
+                                    WidthRequest="24" HeightRequest="24"
+                                    Stroke="#8A8999" StrokeThickness="2"
+                                    BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 12"
+                                    VerticalOptions="Center">
+                                <BoxView x:Name="pontoRadioOcultar"
+                                         IsVisible="False"
+                                         WidthRequest="12" HeightRequest="12"
+                                         Color="#3D3185" CornerRadius="6"
+                                         HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Label Text="Ocultar todas as opções"
+                                   FontSize="16" TextColor="#23222B" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <BoxView HeightRequest="1" Color="#ECECF2" Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+
+                    <ScrollView Grid.Row="1">
+                        <VerticalStackLayout x:Name="listaOpcoesReorganizar"
+                                             Padding="22,6,20,24"
+                                             Spacing="4" />
+                    </ScrollView>
+
+                    <Grid Grid.Row="2" Padding="22,12,22,18" BackgroundColor="White">
+                        <Button Text="salvar"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                BackgroundColor="#3D3185"
+                                HeightRequest="52"
+                                CornerRadius="10"
+                                Clicked="OnSalvarConfigResumoClicked" />
+                    </Grid>
+
+                </Grid>
+            </Border>
+        </Grid>
+
     </Grid>
 </ContentPage>

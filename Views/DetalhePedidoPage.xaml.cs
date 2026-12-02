@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 using AgendaBoaAPK.Models;
 using AgendaBoaAPK.Services;
 
@@ -9,6 +10,9 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
     private static readonly CultureInfo PtBr = CultureInfo.GetCultureInfo("pt-BR");
     private static readonly Color CorBotaoClaro = Color.FromArgb("#DDD9EE");
 
+    private const string ChaveSituacoesAtivasPrefs = "AgendaBoa_SituacoesPedidoAtivas_v1";
+    private const string ChaveItensCustomStatusPrefs = "AgendaBoa_PedidosPref_CustomItens_v1_status";
+
     private LocalDataService? _service;
     private string _situacao = "Pendente";
     private decimal _valorTotal;
@@ -17,7 +21,7 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
     private decimal _recebido;
     private decimal _custosPagos;
     private string _alvoData = string.Empty;
-    private bool _veioDoFinanceiro;   // true quando o Financeiro abriu direto o formulário de recebimento
+    private bool _veioDoFinanceiro;
 
     private readonly DonutRecebido _donut = new();
 
@@ -46,6 +50,75 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
 
     private static string FormatarMoeda(decimal valor) =>
         string.Format(PtBr, "R$ {0:N2}", valor);
+
+    private static string[] ObterOpcoesSituacaoCompletas()
+    {
+        var padroes = new List<string>
+        {
+            "Pendente",
+            "Aguardando aprovação",
+            "Aprovado",
+            "Em andamento",
+            "Aguardando pagamento",
+            "Enviado",
+            "Concluído",
+            "Garantia",
+            "Cancelado"
+        };
+
+        try
+        {
+            var ativosJson = Preferences.Default.Get(ChaveSituacoesAtivasPrefs, string.Empty);
+            if (!string.IsNullOrWhiteSpace(ativosJson))
+            {
+                var ativos = JsonSerializer.Deserialize<List<string>>(ativosJson);
+                if (ativos is not null)
+                {
+                    foreach (var s in ativos.Where(x => !string.IsNullOrWhiteSpace(x)))
+                    {
+                        var limpo = s.Trim();
+                        if (!padroes.Any(p => string.Equals(p, limpo, StringComparison.OrdinalIgnoreCase)))
+                            padroes.Add(limpo);
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // ignora falha de leitura de preferências
+        }
+
+        try
+        {
+            var customJson = Preferences.Default.Get(ChaveItensCustomStatusPrefs, string.Empty);
+            if (!string.IsNullOrWhiteSpace(customJson))
+            {
+                using var doc = JsonDocument.Parse(customJson);
+                if (doc.RootElement.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var el in doc.RootElement.EnumerateArray())
+                    {
+                        var marcado = !el.TryGetProperty("Marcado", out var propMarcado) || propMarcado.GetBoolean();
+                        if (marcado && el.TryGetProperty("Texto", out var propTexto))
+                        {
+                            var limpo = propTexto.GetString()?.Trim();
+                            if (!string.IsNullOrWhiteSpace(limpo) &&
+                                !padroes.Any(p => string.Equals(p, limpo, StringComparison.OrdinalIgnoreCase)))
+                            {
+                                padroes.Add(limpo);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // ignora falha de leitura de itens personalizados
+        }
+
+        return padroes.ToArray();
+    }
 
     private void SincronizarCodigoPedidoModais()
     {
@@ -105,7 +178,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         picker.Focus();
     }
 
-    // Chamado por qualquer calendário das linhas de data (cada um tem seu StyleId)
     private void OnDataEscolhida(object? sender, DateChangedEventArgs e)
     {
         _alvoData = (sender as DatePicker)?.StyleId ?? string.Empty;
@@ -267,7 +339,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         SincronizarCodigoPedidoModais();
         AtualizarValoresTela();
 
-        // veio do botão "Salvar recebimento" do Financeiro: já abre o formulário de recebimento
         if (abrirRecebimento)
         {
             _veioDoFinanceiro = true;
@@ -293,7 +364,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         if (this.FindByName("lblFinValorNaoLancado") is Label fn) fn.Text = FormatarMoeda(naoLancado);
         if (this.FindByName("lblFinValorRecebido") is Label fr) fr.Text = FormatarMoeda(_recebido);
 
-        // gráfico de rosca: percentual já recebido do valor total
         var percentual = _valorTotal > 0 ? (double)(_recebido / _valorTotal * 100m) : 0d;
         percentual = Math.Clamp(percentual, 0d, 100d);
         _donut.Percentual = percentual;
@@ -349,19 +419,7 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
 
     private async void OnAlterarSituacao(object? sender, TappedEventArgs e)
     {
-        var opcoes = new[]
-        {
-            "Pendente",
-            "Aguardando aprovação",
-            "Aprovado",
-            "Em andamento",
-            "Aguardando pagamento",
-            "Enviado",
-            "Concluído",
-            "Garantia",
-            "Cancelado"
-        };
-
+        var opcoes = ObterOpcoesSituacaoCompletas();
         var escolha = await DisplayActionSheetAsync("Qual é a situação do pedido?", "Cancelar", null, opcoes);
         if (!string.IsNullOrWhiteSpace(escolha) && escolha != "Cancelar")
         {
@@ -393,7 +451,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         await Shell.Current.GoToAsync(nameof(PecasPedidoPage));
 
     // --- GERAR DOCUMENTO ---
-    // Botão "gerar documento": abre a folha "Qual documento você quer gerar?"
     private void OnGerarDocumento(object? sender, EventArgs e)
     {
         if (this.FindByName("modalDocumento") is View m) m.IsVisible = true;
@@ -404,7 +461,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         if (this.FindByName("modalDocumento") is View m) m.IsVisible = false;
     }
 
-    // Monta os dados que aparecem na folha do documento (usa o que já está na tela do pedido)
     private DocumentoModel MontarDocumento(string tipo)
     {
         var titulo = (this.FindByName("lblTituloPedido") as Label)?.Text ?? "";
@@ -422,14 +478,11 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
             Total = _valorTotal
         };
 
-        // Por enquanto entram os totais. Quando a tela de serviços/peças guardar a lista,
-        // é só preencher modelo.Servicos e modelo.Pecas com um DocItem para cada item.
         if (_valorServicos > 0) modelo.Servicos.Add(new DocItem { Descricao = "Serviços", Preco = _valorServicos });
         if (_valorPecas > 0) modelo.Pecas.Add(new DocItem { Descricao = "Peças", Preco = _valorPecas });
         return modelo;
     }
 
-    // Tocou num documento da lista: fecha a folha e abre a tela "Documento" (prévia do PDF)
     private async void OnEscolherDocumento(object? sender, TappedEventArgs e)
     {
         try
@@ -437,7 +490,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
             var tipo = e.Parameter as string ?? "Documento";
             if (this.FindByName("modalDocumento") is View m) m.IsVisible = false;
 
-            // garante que a rota existe (se você já registrou no AppShell, o erro é ignorado)
             try { Routing.RegisterRoute("documento", typeof(DocumentoPage)); }
             catch (ArgumentException) { }
 
@@ -561,7 +613,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         await VoltarSeVeioDoFinanceiroAsync();
     }
 
-    // Se o formulário foi aberto pelo Financeiro, fechar (ou salvar) volta direto para o Financeiro
     private async Task VoltarSeVeioDoFinanceiroAsync()
     {
         if (!_veioDoFinanceiro) return;
@@ -784,8 +835,6 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
     }
 }
 
-
-// Desenha o gráfico de rosca (anel) mostrando quanto % do pedido já foi recebido
 public class DonutRecebido : IDrawable
 {
     public double Percentual { get; set; }
@@ -804,13 +853,11 @@ public class DonutRecebido : IDrawable
         float raio = Math.Min(area.Width, area.Height) / 2f - 42f;
         if (raio <= espessura) return;
 
-        // anel cinza (fundo)
         canvas.StrokeSize = espessura;
         canvas.StrokeLineCap = LineCap.Butt;
         canvas.StrokeColor = Color.FromArgb("#E9E9F0");
         canvas.DrawCircle(cx, cy, raio);
 
-        // parte verde (recebido), começando lá em cima e indo no sentido do relógio
         if (Percentual > 0.05)
         {
             canvas.StrokeColor = Color.FromArgb("#4CAF6A");
@@ -826,7 +873,6 @@ public class DonutRecebido : IDrawable
             }
         }
 
-        // textos de porcentagem nas pontas (como no Agenda Boa)
         canvas.FontColor = Cor("CorTexto", "#2B2B2F");
         canvas.FontSize = 15;
         canvas.DrawString(string.Format(CultureInfo.InvariantCulture, "{0:0.0}%", Percentual),
