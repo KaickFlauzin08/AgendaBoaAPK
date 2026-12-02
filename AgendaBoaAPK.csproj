@@ -28,7 +28,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>AgendaBoaAPK</ApplicationTitle>
+		<ApplicationTitle>Agenda Boa</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.agendaboaapk</ApplicationId>
