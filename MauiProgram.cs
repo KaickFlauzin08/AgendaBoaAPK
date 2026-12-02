@@ -2,6 +2,7 @@ using AgendaBoaAPK.Services;
 using AgendaBoaAPK.ViewModels;
 using AgendaBoaAPK.Views;
 using Microsoft.Extensions.Logging;
+using Plugin.LocalNotification;
 
 namespace AgendaBoaAPK
 {
@@ -12,6 +13,7 @@ namespace AgendaBoaAPK
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseLocalNotification()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

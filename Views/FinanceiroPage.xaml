@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
              x:Class="AgendaBoaAPK.Views.FinanceiroPage"
              Title="Financeiro"
              BackgroundColor="{DynamicResource CorFundoPagina}">
@@ -13,75 +12,116 @@
                 <Border Style="{StaticResource CartaoBranco}" Padding="14,0">
                     <HorizontalStackLayout Spacing="6">
                         <Label Text="Você tá vendo:" VerticalOptions="Center" TextColor="{DynamicResource CorCinza}" />
-                        <Picker x:Name="pickerPeriodo" WidthRequest="220" TextColor="{DynamicResource CorTexto}" FontAttributes="Bold" />
+                        <Picker x:Name="pickerPeriodo" WidthRequest="220" TextColor="{DynamicResource CorTexto}" FontAttributes="Bold"
+                                SelectedIndexChanged="OnPeriodoAlterado" />
                     </HorizontalStackLayout>
                 </Border>
 
+                <!-- Card Receita -->
                 <Border Style="{StaticResource Cartao}" Padding="18,16">
                     <VerticalStackLayout>
                         <Label Text="Receita" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,0,8" />
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
-                        <Label Text="🟢  Recebido" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
-                    </Grid>
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
-                        <Label Text="🟩  A receber" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
-                    </Grid>
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
-                        <Label Text="🟠  Em atraso" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
-                    </Grid>
-                    <Grid ColumnDefinitions="*,Auto" Padding="0,14,0,4">
-                        <Label Text="Receita total" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,34,0" />
-                    </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAbrirListaStatus" CommandParameter="Recebido" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="🟢  Recebido" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label x:Name="lblRecebido" Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAbrirListaStatus" CommandParameter="A receber" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="🟩  A receber" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label x:Name="lblAReceber" Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAbrirListaStatus" CommandParameter="Receita em atraso" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="🟠  Em atraso" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label x:Name="lblReceitaEmAtraso" Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,14,0,4">
+                            <Label Text="Receita total" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                            <Label x:Name="lblReceitaTotal" Grid.Column="1" Text="R$ 0,00" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,34,0" />
+                        </Grid>
                     </VerticalStackLayout>
                 </Border>
 
+                <!-- Card Custos -->
                 <Border Style="{StaticResource Cartao}" Padding="18,16">
                     <VerticalStackLayout>
                         <Label Text="Custos" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,0,8" />
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
-                        <Label Text="🟣  Pago" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
-                    </Grid>
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
-                        <Label Text="🟪  Previsto" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
-                    </Grid>
-                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
-                        <Label Text="🔴  Em atraso" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" />
-                    </Grid>
-                    <Grid ColumnDefinitions="*,Auto" Padding="0,14,0,4">
-                        <Label Text="Custo total" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
-                        <Label Grid.Column="1" Text="R$ 0,00" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,34,0" />
-                    </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAbrirListaStatus" CommandParameter="Pago" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="🟣  Pago" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label x:Name="lblCustoPago" Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAbrirListaStatus" CommandParameter="Previsto" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="🟪  Previsto" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label x:Name="lblCustoPrevisto" Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="0,14">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAbrirListaStatus" CommandParameter="Custo em atraso" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="🔴  Em atraso" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label x:Name="lblCustoEmAtraso" Grid.Column="1" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,14,0,4">
+                            <Label Text="Custo total" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                            <Label x:Name="lblCustoTotal" Grid.Column="1" Text="R$ 0,00" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,0,34,0" />
+                        </Grid>
                     </VerticalStackLayout>
                 </Border>
 
+                <!-- Atalhos financeiros -->
                 <Label Text="Atalhos financeiros" FontSize="24" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,8,0,0" />
                 <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
                     <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSalvarRecebimento" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="22">
                             <Label Text="👛" FontSize="24" />
                             <Label Text="Salvar recebimento" FontSize="16" TextColor="{DynamicResource CorTexto}" />
                         </VerticalStackLayout>
                     </Border>
+
                     <Border Style="{StaticResource Cartao}" Grid.Row="0" Grid.Column="1">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSalvarCusto" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="22">
                             <Label Text="🧾" FontSize="24" />
                             <Label Text="Salvar custo" FontSize="16" TextColor="{DynamicResource CorTexto}" />
                         </VerticalStackLayout>
                     </Border>
+
                     <Border Style="{StaticResource Cartao}" Grid.Row="1" Grid.Column="0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEmitirReciboAtalho" />
+                        </Border.GestureRecognizers>
                         <VerticalStackLayout Spacing="22">
                             <Label Text="🧾" FontSize="24" />
                             <Label Text="Emitir recibo" FontSize="16" TextColor="{DynamicResource CorTexto}" />
@@ -101,7 +141,7 @@
         </ScrollView>
 
         <Border Grid.Row="1" Style="{StaticResource BarraInferior}" Padding="16,14">
-            <Label Text="Resultado: R$ 0,00" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"
+            <Label x:Name="lblResultado" Text="Resultado: R$ 0,00" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"
                    TextColor="{DynamicResource CorPrimaria}" />
         </Border>
     </Grid>

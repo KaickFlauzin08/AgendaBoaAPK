@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaBoaAPK.Views.ReciboPage"
+             Title="Recibo"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Topo: voltar e título -->
+        <Grid Grid.Row="0" ColumnDefinitions="48,*,48" Padding="14,12">
+            <Label Grid.Column="0" Text="‹" FontSize="30" TextColor="#2C2B3A"
+                   HorizontalOptions="Center" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVoltarClicked" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="1" Text="Emitir recibo" FontSize="18" FontAttributes="Bold"
+                   TextColor="#3A3599" HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Pesquisa por nome -->
+        <VerticalStackLayout x:Name="areaPesquisa" Grid.Row="1" Padding="18,0,18,8" Spacing="10">
+            <Border BackgroundColor="#F7F7FA" Stroke="#3A3599" StrokeThickness="1.2"
+                    HeightRequest="48" Padding="12,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                    <Label Grid.Column="0" Text="🔍" FontSize="16" VerticalOptions="Center" />
+
+                    <Entry x:Name="entPesquisa" Grid.Column="1"
+                           Placeholder="Pesquisar pelo nome do cliente"
+                           PlaceholderColor="#9A99A8" TextColor="#1F1E2C" FontSize="15"
+                           BackgroundColor="Transparent" ReturnType="Search"
+                           VerticalOptions="Center" TextChanged="OnPesquisaAlterada" />
+
+                    <Label x:Name="btnLimpar" Grid.Column="2" Text="✕" FontSize="16"
+                           TextColor="#6E6D7A" VerticalOptions="Center" IsVisible="False">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLimparPesquisa" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+            </Border>
+
+            <Label x:Name="lblContagem" FontSize="13" TextColor="#6E6D7A" Margin="2,0,0,0" />
+        </VerticalStackLayout>
+
+        <!-- Lista e estado vazio -->
+        <Grid Grid.Row="2" Padding="18,0,18,12">
+
+            <VerticalStackLayout x:Name="layoutVazio" Spacing="14" IsVisible="False"
+                                 VerticalOptions="Center" HorizontalOptions="Center" Padding="20,0">
+                <Border WidthRequest="120" HeightRequest="120" BackgroundColor="#EFEFF4"
+                        Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape>
+                        <Ellipse />
+                    </Border.StrokeShape>
+                    <Label Text="🧾" FontSize="52" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <Label x:Name="lblTituloVazio" FontSize="18" FontAttributes="Bold" TextColor="#1F1E2C"
+                       HorizontalTextAlignment="Center" />
+                <Label x:Name="lblSubtituloVazio" FontSize="15" TextColor="#6E6D7A"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <CollectionView x:Name="cvRecibos" SelectionMode="None"
+                            Scrolled="OnListaRolada">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#F7F7FA" Stroke="#E6E5EE" StrokeThickness="1" Padding="14,12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnItemTapped" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44"
+                                        BackgroundColor="#EEEDFB" Stroke="Transparent" VerticalOptions="Center">
+                                    <Border.StrokeShape>
+                                        <Ellipse />
+                                    </Border.StrokeShape>
+                                    <Label Text="{Binding Inicial}" FontSize="18" FontAttributes="Bold"
+                                           TextColor="#3A3599" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Cliente}" FontSize="16" FontAttributes="Bold"
+                                           TextColor="#1F1E2C" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Detalhe}" FontSize="13" TextColor="#6E6D7A"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2" Text="{Binding ValorFormatado}" FontSize="15"
+                                       FontAttributes="Bold" TextColor="#3A3599" VerticalOptions="Center" />
+
+                                <Label Grid.Column="3" Text="›" FontSize="26" TextColor="#3A3599"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

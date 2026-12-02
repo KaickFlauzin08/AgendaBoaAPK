@@ -1,4 +1,5 @@
 using System.Globalization;
+using AgendaBoaAPK.Models;
 using AgendaBoaAPK.Services;
 
 namespace AgendaBoaAPK.Views;
@@ -16,10 +17,14 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
     private decimal _recebido;
     private decimal _custosPagos;
     private string _alvoData = string.Empty;
+    private bool _veioDoFinanceiro;   // true quando o Financeiro abriu direto o formulário de recebimento
+
+    private readonly DonutRecebido _donut = new();
 
     public DetalhePedidoPage()
     {
         InitializeComponent();
+        if (this.FindByName("graficoRecebido") is GraphicsView grafico) grafico.Drawable = _donut;
         SincronizarCodigoPedidoModais();
         AtualizarValoresTela();
         AtualizarEstadoBotaoCusto();
@@ -100,6 +105,13 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         picker.Focus();
     }
 
+    // Chamado por qualquer calendário das linhas de data (cada um tem seu StyleId)
+    private void OnDataEscolhida(object? sender, DateChangedEventArgs e)
+    {
+        _alvoData = (sender as DatePicker)?.StyleId ?? string.Empty;
+        OnDataModalSelecionada(sender, e);
+    }
+
     private void OnDataModalSelecionada(object? sender, DateChangedEventArgs e)
     {
         var formatada = string.Format(PtBr, "{0:dd/MM/yyyy}", e.NewDate);
@@ -178,6 +190,20 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
+        var abrirRecebimento = false;
+        if (query.TryGetValue("AbrirRecebimento", out var abrirObj))
+        {
+            abrirRecebimento = abrirObj is bool abrirBool && abrirBool;
+            query.Remove("AbrirRecebimento");
+        }
+
+        if (query.TryGetValue("StatusRecebimento", out var statusObj) && statusObj is string statusRec && !string.IsNullOrWhiteSpace(statusRec))
+        {
+            if (this.FindByName("lblStatusRecebimento") is Label lblStatusRec)
+                lblStatusRec.Text = statusRec;
+            query.Remove("StatusRecebimento");
+        }
+
         if (query.TryGetValue("NumeroPedido", out var numObj) && numObj is string num && !string.IsNullOrWhiteSpace(num))
         {
             if (this.FindByName("lblTituloPedido") is Label lblTit)
@@ -240,6 +266,13 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
 
         SincronizarCodigoPedidoModais();
         AtualizarValoresTela();
+
+        // veio do botão "Salvar recebimento" do Financeiro: já abre o formulário de recebimento
+        if (abrirRecebimento)
+        {
+            _veioDoFinanceiro = true;
+            AbrirModalRecebimento();
+        }
     }
 
     private void AtualizarValoresTela()
@@ -258,6 +291,15 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         if (this.FindByName("lblFinValorTotal") is Label ft) ft.Text = fmtTotal;
         if (this.FindByName("lblRecebValorTotalPedido") is Label rv) rv.Text = fmtTotal;
         if (this.FindByName("lblFinValorNaoLancado") is Label fn) fn.Text = FormatarMoeda(naoLancado);
+        if (this.FindByName("lblFinValorRecebido") is Label fr) fr.Text = FormatarMoeda(_recebido);
+
+        // gráfico de rosca: percentual já recebido do valor total
+        var percentual = _valorTotal > 0 ? (double)(_recebido / _valorTotal * 100m) : 0d;
+        percentual = Math.Clamp(percentual, 0d, 100d);
+        _donut.Percentual = percentual;
+        if (this.FindByName("lblPercentualCentro") is Label pc)
+            pc.Text = string.Format(CultureInfo.InvariantCulture, "{0:0}%\nrecebido", percentual);
+        if (this.FindByName("graficoRecebido") is GraphicsView g) g.Invalidate();
         if (this.FindByName("lblResultadoFinanceiro") is Label rf) rf.Text = FormatarMoeda(resultado);
     }
 
@@ -298,6 +340,7 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         if (this.FindByName("modalCusto") is View mc) mc.IsVisible = false;
         if (this.FindByName("modalRecebimento") is View mr) mr.IsVisible = false;
         if (this.FindByName("modalCompromisso") is View mp) mp.IsVisible = false;
+        if (this.FindByName("modalDocumento") is View md) md.IsVisible = false;
     }
 
     private void OnAbaPedido(object? sender, TappedEventArgs e) => SelecionarAba("pedido");
@@ -349,11 +392,64 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
     private async void OnAbrirPecas(object? sender, TappedEventArgs e) =>
         await Shell.Current.GoToAsync(nameof(PecasPedidoPage));
 
-    private async void OnGerarDocumento(object? sender, EventArgs e)
+    // --- GERAR DOCUMENTO ---
+    // Botão "gerar documento": abre a folha "Qual documento você quer gerar?"
+    private void OnGerarDocumento(object? sender, EventArgs e)
     {
-        var titulo = (this.FindByName("lblTituloPedido") as Label)?.Text ?? "Pedido";
-        var total = (this.FindByName("lblTotalRodapePedido") as Label)?.Text ?? "R$ 0,00";
-        await DisplayAlertAsync("Documento do pedido", string.Format(PtBr, "{0}\nSituação: {1}\nTotal: {2}", titulo, _situacao, total), "OK");
+        if (this.FindByName("modalDocumento") is View m) m.IsVisible = true;
+    }
+
+    private void OnFecharModalDocumento(object? sender, TappedEventArgs e)
+    {
+        if (this.FindByName("modalDocumento") is View m) m.IsVisible = false;
+    }
+
+    // Monta os dados que aparecem na folha do documento (usa o que já está na tela do pedido)
+    private DocumentoModel MontarDocumento(string tipo)
+    {
+        var titulo = (this.FindByName("lblTituloPedido") as Label)?.Text ?? "";
+        var codigo = titulo.Replace("Pedido n.", "", StringComparison.OrdinalIgnoreCase).Trim();
+
+        var modelo = new DocumentoModel
+        {
+            Tipo = tipo,
+            Codigo = codigo,
+            Email = (this.FindByName("lblResponsavel") as Label)?.Text ?? "",
+            Data = (this.FindByName("lblDataPedido") as Label)?.Text ?? string.Format(PtBr, "{0:dd/MM/yyyy}", DateTime.Now),
+            MeiosPagamento = (this.FindByName("lblMeiosPagamentoDetalhe") as Label)?.Text ?? "",
+            TotalServicos = _valorServicos,
+            TotalPecas = _valorPecas,
+            Total = _valorTotal
+        };
+
+        // Por enquanto entram os totais. Quando a tela de serviços/peças guardar a lista,
+        // é só preencher modelo.Servicos e modelo.Pecas com um DocItem para cada item.
+        if (_valorServicos > 0) modelo.Servicos.Add(new DocItem { Descricao = "Serviços", Preco = _valorServicos });
+        if (_valorPecas > 0) modelo.Pecas.Add(new DocItem { Descricao = "Peças", Preco = _valorPecas });
+        return modelo;
+    }
+
+    // Tocou num documento da lista: fecha a folha e abre a tela "Documento" (prévia do PDF)
+    private async void OnEscolherDocumento(object? sender, TappedEventArgs e)
+    {
+        try
+        {
+            var tipo = e.Parameter as string ?? "Documento";
+            if (this.FindByName("modalDocumento") is View m) m.IsVisible = false;
+
+            // garante que a rota existe (se você já registrou no AppShell, o erro é ignorado)
+            try { Routing.RegisterRoute("documento", typeof(DocumentoPage)); }
+            catch (ArgumentException) { }
+
+            await Shell.Current.GoToAsync("documento", new Dictionary<string, object>
+            {
+                ["Documento"] = MontarDocumento(tipo)
+            });
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Documento", "Não foi possível abrir o documento:\n" + ex.GetType().Name + ": " + ex.Message, "OK");
+        }
     }
 
     // --- COMPROMISSO ---
@@ -449,7 +545,9 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
     }
 
     // --- RECEBIMENTO ---
-    private void OnLancarRecebimento(object? sender, TappedEventArgs e)
+    private void OnLancarRecebimento(object? sender, TappedEventArgs e) => AbrirModalRecebimento();
+
+    private void AbrirModalRecebimento()
     {
         SincronizarCodigoPedidoModais();
         AtualizarValoresTela();
@@ -457,9 +555,20 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         if (this.FindByName("modalRecebimento") is View m) m.IsVisible = true;
     }
 
-    private void OnFecharModalRecebimento(object? sender, TappedEventArgs e)
+    private async void OnFecharModalRecebimento(object? sender, TappedEventArgs e)
     {
         if (this.FindByName("modalRecebimento") is View m) m.IsVisible = false;
+        await VoltarSeVeioDoFinanceiroAsync();
+    }
+
+    // Se o formulário foi aberto pelo Financeiro, fechar (ou salvar) volta direto para o Financeiro
+    private async Task VoltarSeVeioDoFinanceiroAsync()
+    {
+        if (!_veioDoFinanceiro) return;
+        _veioDoFinanceiro = false;
+
+        try { await Shell.Current.GoToAsync(".."); }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Erro ao voltar ao Financeiro: {ex.Message}"); }
     }
 
     private async void OnSelecionarStatusRecebimento(object? sender, TappedEventArgs e)
@@ -539,6 +648,7 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         if (this.FindByName("txtAnotacoesRecebimento") is Editor a) a.Text = string.Empty;
         AtualizarEstadoBotaoRecebimento();
         if (this.FindByName("modalRecebimento") is View m) m.IsVisible = false;
+        await VoltarSeVeioDoFinanceiroAsync();
     }
 
     // --- CUSTO ---
@@ -649,6 +759,11 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
 
     private async void OnVoltar(object? sender, TappedEventArgs e)
     {
+        if ((this.FindByName("modalDocumento") as View)?.IsVisible == true)
+        {
+            OnFecharModalDocumento(sender, e);
+            return;
+        }
         if ((this.FindByName("modalCusto") as View)?.IsVisible == true)
         {
             OnFecharModalCusto(sender, e);
@@ -666,5 +781,57 @@ public partial class DetalhePedidoPage : ContentPage, IQueryAttributable
         }
 
         await Shell.Current.GoToAsync("..");
+    }
+}
+
+
+// Desenha o gráfico de rosca (anel) mostrando quanto % do pedido já foi recebido
+public class DonutRecebido : IDrawable
+{
+    public double Percentual { get; set; }
+
+    private static Color Cor(string chave, string padrao)
+    {
+        if (Application.Current?.Resources.TryGetValue(chave, out var v) == true && v is Color c) return c;
+        return Color.FromArgb(padrao);
+    }
+
+    public void Draw(ICanvas canvas, RectF area)
+    {
+        float espessura = 30f;
+        float cx = area.Width / 2f;
+        float cy = area.Height / 2f;
+        float raio = Math.Min(area.Width, area.Height) / 2f - 42f;
+        if (raio <= espessura) return;
+
+        // anel cinza (fundo)
+        canvas.StrokeSize = espessura;
+        canvas.StrokeLineCap = LineCap.Butt;
+        canvas.StrokeColor = Color.FromArgb("#E9E9F0");
+        canvas.DrawCircle(cx, cy, raio);
+
+        // parte verde (recebido), começando lá em cima e indo no sentido do relógio
+        if (Percentual > 0.05)
+        {
+            canvas.StrokeColor = Color.FromArgb("#4CAF6A");
+            if (Percentual >= 99.95)
+            {
+                canvas.DrawCircle(cx, cy, raio);
+            }
+            else
+            {
+                float fim = 90f - (float)(Percentual * 3.6);
+                if (fim < 0) fim += 360f;
+                canvas.DrawArc(cx - raio, cy - raio, raio * 2, raio * 2, 90f, fim, true, false);
+            }
+        }
+
+        // textos de porcentagem nas pontas (como no Agenda Boa)
+        canvas.FontColor = Cor("CorTexto", "#2B2B2F");
+        canvas.FontSize = 15;
+        canvas.DrawString(string.Format(CultureInfo.InvariantCulture, "{0:0.0}%", Percentual),
+            cx + 8, cy - raio - espessura / 2f - 26, 90, 20, HorizontalAlignment.Left, VerticalAlignment.Center);
+        canvas.DrawString(string.Format(CultureInfo.InvariantCulture, "{0:0.0}%", 100 - Percentual),
+            cx + 8, cy + raio + espessura / 2f + 6, 90, 20, HorizontalAlignment.Left, VerticalAlignment.Center);
     }
 }

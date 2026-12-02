@@ -233,75 +233,56 @@
                         </Border>
                     </VerticalStackLayout>
 
+                    <!-- Finanças do pedido: gráfico de rosca (% recebido) -->
                     <Border BackgroundColor="{DynamicResource CorCartao}" Stroke="Transparent" Padding="16,16">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
                         <VerticalStackLayout Spacing="12">
                             <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="Finanças do pedido" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
-                                <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="{DynamicResource CorCinza}"
+                                <Label Text="Finanças do pedido" FontSize="19" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                                <Border Grid.Column="1" WidthRequest="26" HeightRequest="26" Stroke="{DynamicResource CorCinza}"
                                         StrokeThickness="1" BackgroundColor="Transparent">
                                     <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="11" />
+                                        <RoundRectangle CornerRadius="13" />
                                     </Border.StrokeShape>
-                                    <Label Text="i" FontSize="13" FontAttributes="Italic" TextColor="{DynamicResource CorCinza}"
+                                    <Label Text="i" FontSize="14" FontAttributes="Italic" TextColor="{DynamicResource CorCinza}"
                                            HorizontalOptions="Center" VerticalOptions="Center" />
                                 </Border>
                             </Grid>
 
+                            <!-- Gráfico de rosca + texto no meio -->
+                            <Grid HeightRequest="270" HorizontalOptions="Fill">
+                                <GraphicsView x:Name="graficoRecebido" HeightRequest="270" />
+                                <Label x:Name="lblPercentualCentro" Text="0%&#10;recebido" FontSize="22" FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" HorizontalOptions="Center" VerticalOptions="Center"
+                                       TextColor="{DynamicResource CorTexto}" InputTransparent="True" />
+                            </Grid>
+
                             <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="Valor total do pedido" FontSize="15" TextColor="{DynamicResource CorTexto}" />
-                                <Label x:Name="lblFinValorTotal" Grid.Column="1" Text="R$ 0,00" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                                <Label Text="Valor total do pedido" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                                <Label x:Name="lblFinValorTotal" Grid.Column="1" Text="R$ 0,00" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
                             </Grid>
 
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
-                                <Border WidthRequest="8" HeightRequest="8" BackgroundColor="{DynamicResource CorCinza}"
-                                        Stroke="Transparent" VerticalOptions="Center">
+                                <Border WidthRequest="10" HeightRequest="10" BackgroundColor="#4CAF6A" Stroke="Transparent" VerticalOptions="Center">
                                     <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="4" />
+                                        <RoundRectangle CornerRadius="5" />
                                     </Border.StrokeShape>
                                 </Border>
-                                <Label Grid.Column="1" Text="Valor não lançado" FontSize="15" TextColor="{DynamicResource CorCinza}" />
-                                <Label x:Name="lblFinValorNaoLancado" Grid.Column="2" Text="R$ 0,00" FontSize="15" TextColor="{DynamicResource CorTexto}" />
+                                <Label Grid.Column="1" Text="Valor recebido" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                                <Label x:Name="lblFinValorRecebido" Grid.Column="2" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                             </Grid>
-                        </VerticalStackLayout>
-                    </Border>
 
-                    <Border BackgroundColor="{DynamicResource CorCartao}" Stroke="Transparent" Padding="16,16">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10" />
-                        </Border.StrokeShape>
-                        <VerticalStackLayout Spacing="12">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="Recebido x Custos pagos" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
-                                <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="{DynamicResource CorCinza}"
-                                        StrokeThickness="1" BackgroundColor="Transparent">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                <Border WidthRequest="10" HeightRequest="10" BackgroundColor="#E9E9F0" Stroke="Transparent" VerticalOptions="Center">
                                     <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="11" />
+                                        <RoundRectangle CornerRadius="5" />
                                     </Border.StrokeShape>
-                                    <Label Text="i" FontSize="13" FontAttributes="Italic" TextColor="{DynamicResource CorCinza}"
-                                           HorizontalOptions="Center" VerticalOptions="Center" />
                                 </Border>
+                                <Label Grid.Column="1" Text="Valor não lançado" FontSize="17" TextColor="{DynamicResource CorCinza}" />
+                                <Label x:Name="lblFinValorNaoLancado" Grid.Column="2" Text="R$ 0,00" FontSize="17" TextColor="{DynamicResource CorTexto}" />
                             </Grid>
-
-                            <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="Transparent" HeightRequest="120" Padding="12">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="8" />
-                                </Border.StrokeShape>
-                                <Label Text="📊" FontSize="44" TextColor="{DynamicResource CorCinza}"
-                                       HorizontalOptions="Center" VerticalOptions="Center" />
-                            </Border>
-
-                            <Label Text="Nenhuma informação disponível" FontSize="14" TextColor="{DynamicResource CorCinza}" HorizontalOptions="Center" />
-
-                            <Border BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent"
-                                    Padding="14,5" HorizontalOptions="Center">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="12" />
-                                </Border.StrokeShape>
-                                <Label Text="👑 Top" FontSize="13" FontAttributes="Bold" TextColor="White" />
-                            </Border>
                         </VerticalStackLayout>
                     </Border>
 
@@ -425,9 +406,6 @@
                     </Grid>
 
                     <Grid ColumnDefinitions="*,Auto" Padding="0,6">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnSelecionarVencimentoCusto" />
-                        </Grid.GestureRecognizers>
                         <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
                             <Label Text="📅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
                             <Label Text="Data de venc..." FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
@@ -436,12 +414,12 @@
                             <Label x:Name="lblVencimentoCusto" Text="01/12/2026" FontSize="16" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
                             <Label Text="›" FontSize="22" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         </HorizontalStackLayout>
+                    
+                        <!-- Calendário invisível por cima da linha: tocar abre a escolha da data -->
+                        <DatePicker StyleId="vencimentoCusto" Grid.ColumnSpan="2" Opacity="0" Format="dd/MM/yyyy" DateSelected="OnDataEscolhida" />
                     </Grid>
 
                     <Grid ColumnDefinitions="*,Auto" Padding="0,6">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnDefinirDataPagamentoCusto" />
-                        </Grid.GestureRecognizers>
                         <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
                             <Label Text="🗓️" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
                             <Label x:Name="lblDataPagamentoCusto" Text="Data do pagamento" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
@@ -452,6 +430,9 @@
                             </Border.StrokeShape>
                             <Label Text="+" TextColor="White" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
                         </Border>
+                    
+                        <!-- Calendário invisível por cima da linha: tocar abre a escolha da data -->
+                        <DatePicker StyleId="pagamentoCusto" Grid.ColumnSpan="2" Opacity="0" Format="dd/MM/yyyy" DateSelected="OnDataEscolhida" />
                     </Grid>
 
                     <Grid ColumnDefinitions="*,Auto" Padding="0,6">
@@ -542,9 +523,6 @@
                     </Border>
 
                     <Grid ColumnDefinitions="*,Auto" Padding="0,4">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnSelecionarDataRecebimento" />
-                        </Grid.GestureRecognizers>
                         <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
                             <Label Text="📅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
                             <VerticalStackLayout Spacing="1">
@@ -553,6 +531,9 @@
                             </VerticalStackLayout>
                         </HorizontalStackLayout>
                         <Label Grid.Column="1" Text="›" FontSize="22" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    
+                        <!-- Calendário invisível por cima da linha: tocar abre a escolha da data -->
+                        <DatePicker StyleId="dataRecebimento" Grid.ColumnSpan="2" Opacity="0" Format="dd/MM/yyyy" DateSelected="OnDataEscolhida" />
                     </Grid>
 
                     <Grid ColumnDefinitions="*,Auto" Padding="0,4">
@@ -687,9 +668,6 @@
                     </Border>
 
                     <Grid ColumnDefinitions="*,Auto" Padding="0,6">
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnSelecionarDataCompromisso" />
-                        </Grid.GestureRecognizers>
                         <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
                             <Label Text="📅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
                             <Label Text="Data" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
@@ -698,6 +676,9 @@
                             <Label x:Name="lblDataCompromisso" Text="01/12/2026" FontSize="16" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
                             <Label Text="›" FontSize="22" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
                         </HorizontalStackLayout>
+                    
+                        <!-- Calendário invisível por cima da linha: tocar abre a escolha da data -->
+                        <DatePicker StyleId="dataCompromisso" Grid.ColumnSpan="2" Opacity="0" Format="dd/MM/yyyy" DateSelected="OnDataEscolhida" />
                     </Grid>
 
                     <Grid ColumnDefinitions="*,Auto" Padding="0,4">
@@ -789,6 +770,131 @@
             <Border Grid.Row="2" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="16,10,16,16">
                 <Button x:Name="btnSalvarCompromisso" Text="salvar compromisso" BackgroundColor="#DDD9EE" TextColor="White"
                         FontSize="17" FontAttributes="Bold" CornerRadius="8" HeightRequest="52" Clicked="OnConfirmarSalvarCompromisso" />
+            </Border>
+        </Grid>
+
+        <!-- FOLHA: QUAL DOCUMENTO VOCÊ QUER GERAR? -->
+        <Grid Grid.Row="0" Grid.RowSpan="4" x:Name="modalDocumento" IsVisible="False">
+            <BoxView Color="#80000000">
+                <BoxView.GestureRecognizers><TapGestureRecognizer Tapped="OnFecharModalDocumento" /></BoxView.GestureRecognizers>
+            </BoxView>
+
+            <Border Margin="0,86,0,0" BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="Transparent"
+                    StrokeShape="RoundRectangle 26,26,0,0" Padding="0">
+                <Grid RowDefinitions="Auto,Auto,*">
+
+                    <!-- Indicador de passos + ✕ -->
+                    <Grid Padding="22,16,18,0" ColumnDefinitions="*,Auto">
+                        <HorizontalStackLayout Spacing="4" HorizontalOptions="Center" VerticalOptions="Center" Margin="40,0,0,0">
+                            <BoxView WidthRequest="54" HeightRequest="6" CornerRadius="3" Color="{DynamicResource CorPrimaria}" />
+                            <BoxView WidthRequest="54" HeightRequest="6" CornerRadius="3" Color="#C9C7D4" />
+                        </HorizontalStackLayout>
+                        <Label Grid.Column="1" Text="✕" FontSize="28" TextColor="{DynamicResource CorCinza}" Padding="8">
+                            <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnFecharModalDocumento" /></Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <!-- Título fixo (só a lista rola) -->
+                    <VerticalStackLayout Grid.Row="1" Padding="30,14,30,14" Spacing="4">
+                        <Label Text="Qual documento&#10;você quer gerar?" FontSize="25" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+                        <Label Text="Geralmente, apenas o título muda." FontSize="17" TextColor="{DynamicResource CorCinza}" />
+                    </VerticalStackLayout>
+
+                    <ScrollView Grid.Row="2">
+                        <VerticalStackLayout Padding="30,6,30,30" Spacing="12">
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Proposta comercial" /></Border.GestureRecognizers>
+                            <Label Text="Proposta comercial" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Proposta de investimento" /></Border.GestureRecognizers>
+                            <Label Text="Proposta de investimento" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Contrato de serviço" /></Border.GestureRecognizers>
+                            <Label Text="Contrato de serviço" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Orçamento" /></Border.GestureRecognizers>
+                            <Label Text="Orçamento" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Fatura" /></Border.GestureRecognizers>
+                            <Label Text="Fatura" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Lista de peças" /></Border.GestureRecognizers>
+                            <Label Text="Lista de peças" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Pedido" /></Border.GestureRecognizers>
+                            <Label Text="Pedido" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Resumo financeiro do pedido" /></Border.GestureRecognizers>
+                            <Label Text="Resumo financeiro do pedido" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Ordem de serviço" /></Border.GestureRecognizers>
+                            <Label Text="Ordem de serviço" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Projeto" /></Border.GestureRecognizers>
+                            <Label Text="Projeto" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Nota de serviço" /></Border.GestureRecognizers>
+                            <Label Text="Nota de serviço" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Laudo técnico" /></Border.GestureRecognizers>
+                            <Label Text="Laudo técnico" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Relatório técnico" /></Border.GestureRecognizers>
+                            <Label Text="Relatório técnico" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Laudo de higienização" /></Border.GestureRecognizers>
+                            <Label Text="Laudo de higienização" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorDivisor}" StrokeThickness="1" Padding="14,0" HeightRequest="60">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Border.Shadow><Shadow Brush="Black" Opacity="0.10" Radius="4" Offset="0,2" /></Border.Shadow>
+                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnEscolherDocumento" CommandParameter="Voucher de transporte" /></Border.GestureRecognizers>
+                            <Label Text="Voucher de transporte" FontSize="19" TextColor="{DynamicResource CorTexto}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
             </Border>
         </Grid>
 

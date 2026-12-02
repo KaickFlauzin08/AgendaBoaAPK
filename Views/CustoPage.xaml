@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaBoaAPK.Views.CustoPage"
+             Title="Custo"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Topo: Fechar (X) e Título Custo -->
+        <Grid Grid.Row="0" ColumnDefinitions="48,*,48" Padding="14,12">
+            <Label Grid.Column="0" Text="✕" FontSize="22" TextColor="#2C2B3A"
+                   HorizontalOptions="Center" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFecharClicked" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="1" Text="Custo" FontSize="19" FontAttributes="Bold"
+                   TextColor="#3A3599" HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Conteúdo rolável -->
+        <ScrollView Grid.Row="1" Padding="18,6,18,16">
+            <VerticalStackLayout Spacing="18">
+
+                <!-- Seletor de Status (Pago / Previsto / Em atraso) -->
+                <Border BackgroundColor="White" Stroke="#C9C7D6" StrokeThickness="1.2"
+                        Padding="14,10" HeightRequest="54">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionarStatus" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <BoxView x:Name="dotStatus" Grid.Column="0" WidthRequest="12" HeightRequest="12"
+                                 CornerRadius="6" Color="#9B51E0" VerticalOptions="Center" />
+                        <Label x:Name="lblStatus" Grid.Column="1" Text="Pago" FontSize="16"
+                               TextColor="#1F1E2C" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="⌄" FontSize="20" TextColor="#3A3599"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Campo Valor -->
+                <Border BackgroundColor="White" Stroke="#C9C7D6" StrokeThickness="1.2"
+                        Padding="14,2" HeightRequest="54">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Entry x:Name="txtValor" Placeholder="Valor" PlaceholderColor="#8A8996"
+                           TextColor="#1F1E2C" FontSize="16" Keyboard="Numeric"
+                           TextChanged="OnCampoAlterado" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Categoria do custo -->
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12" Padding="2,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionarCategoria" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Column="0" Text="≡" FontSize="20" TextColor="#2C2B3A" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Categoria do..." FontSize="16" TextColor="#1F1E2C"
+                           LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                    <Label x:Name="lblCategoria" Grid.Column="2" Text="Outros" FontSize="16"
+                           TextColor="#6E6D7A" VerticalOptions="Center" />
+                    <Label Grid.Column="3" Text="›" FontSize="24" TextColor="#2C2B3A" VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Pedido -->
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="2,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionarPedido" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Column="0" Text="🗓" FontSize="19" TextColor="#2C2B3A" VerticalOptions="Center" />
+                    <Label x:Name="lblPedido" Grid.Column="1" Text="Pedido" FontSize="16"
+                           TextColor="#1F1E2C" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                    <Border Grid.Column="2" WidthRequest="26" HeightRequest="26"
+                            BackgroundColor="#3A3599" Stroke="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="13" />
+                        </Border.StrokeShape>
+                        <Label Text="+" FontSize="17" FontAttributes="Bold" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- Cliente -->
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="2,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionarCliente" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Column="0" Text="👤" FontSize="19" TextColor="#2C2B3A" VerticalOptions="Center" />
+                    <Label x:Name="lblCliente" Grid.Column="1" Text="Cliente" FontSize="16"
+                           TextColor="#1F1E2C" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                    <Border Grid.Column="2" WidthRequest="26" HeightRequest="26"
+                            BackgroundColor="#3A3599" Stroke="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="13" />
+                        </Border.StrokeShape>
+                        <Label Text="+" FontSize="17" FontAttributes="Bold" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- Data de vencimento -->
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12" Padding="2,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionarDataVencimento" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Column="0" Text="📅" FontSize="19" TextColor="#2C2B3A" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Data de venc..." FontSize="16" TextColor="#1F1E2C"
+                           LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                    <Label x:Name="lblDataVencimento" Grid.Column="2" Text="01/12/2026" FontSize="16"
+                           TextColor="#6E6D7A" VerticalOptions="Center" />
+                    <Label Grid.Column="3" Text="›" FontSize="24" TextColor="#2C2B3A" VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Data do pagamento -->
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="2,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionarDataPagamento" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Column="0" Text="🗓" FontSize="19" TextColor="#2C2B3A" VerticalOptions="Center" />
+                    <Label x:Name="lblDataPagamento" Grid.Column="1" Text="Data do pagamento" FontSize="16"
+                           TextColor="#1F1E2C" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                    <Border Grid.Column="2" WidthRequest="26" HeightRequest="26"
+                            BackgroundColor="#3A3599" Stroke="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="13" />
+                        </Border.StrokeShape>
+                        <Label Text="+" FontSize="17" FontAttributes="Bold" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- Meio de pagamento -->
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="2,4">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSelecionarMeioPagamento" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Column="0" Text="💲" FontSize="19" TextColor="#2C2B3A" VerticalOptions="Center" />
+                    <Label x:Name="lblMeioPagamento" Grid.Column="1" Text="Meio de pagamento" FontSize="16"
+                           TextColor="#1F1E2C" LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                    <Border Grid.Column="2" WidthRequest="26" HeightRequest="26"
+                            BackgroundColor="#3A3599" Stroke="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="13" />
+                        </Border.StrokeShape>
+                        <Label Text="+" FontSize="17" FontAttributes="Bold" TextColor="White"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- Descrição de custo -->
+                <Border BackgroundColor="White" Stroke="#C9C7D6" StrokeThickness="1.2"
+                        Padding="14,2" HeightRequest="54">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Entry x:Name="txtDescricao" Placeholder="Descrição de custo" PlaceholderColor="#8A8996"
+                           TextColor="#1F1E2C" FontSize="16" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Anotações -->
+                <Border BackgroundColor="White" Stroke="#C9C7D6" StrokeThickness="1.2"
+                        Padding="14,8" HeightRequest="125">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Editor x:Name="txtAnotacoes" Placeholder="Anotações" PlaceholderColor="#8A8996"
+                            TextColor="#1F1E2C" FontSize="16" AutoSize="Disabled" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botão inferior: salvar custo -->
+        <Button x:Name="btnSalvarCusto" Grid.Row="2" Text="salvar custo"
+                FontSize="16" FontAttributes="Bold" TextColor="White"
+                BackgroundColor="#CFCED6" CornerRadius="10" HeightRequest="52"
+                Margin="18,8,18,18" IsEnabled="False" Clicked="OnSalvarCustoClicked" />
+
+        <!-- DatePickers ocultos para abrir o calendário nativo -->
+        <DatePicker x:Name="dpVencimento"
+                    Format="dd/MM/yyyy"
+                    Opacity="0.01"
+                    WidthRequest="1"
+                    HeightRequest="1"
+                    Margin="0"
+                    DateSelected="OnDataVencimentoSelecionada" />
+
+        <DatePicker x:Name="dpPagamento"
+                    Format="dd/MM/yyyy"
+                    Opacity="0.01"
+                    WidthRequest="1"
+                    HeightRequest="1"
+                    Margin="0"
+                    DateSelected="OnDataPagamentoSelecionada" />
+
+    </Grid>
+</ContentPage>

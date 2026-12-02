@@ -7,47 +7,604 @@
              BackgroundColor="{DynamicResource CorFundoPagina}">
 
     <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Topo: Filtro de Status + Botão Calendário -->
         <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Padding="16,12">
             <Border x:Name="boxStatus" Style="{StaticResource CartaoBranco}" Stroke="{DynamicResource CorPrimaria}" StrokeThickness="1.5" Padding="0" HeightRequest="54">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Padding="14,0,6,0">
                     <BoxView WidthRequest="4" HeightRequest="26" Color="#5B8DD6" VerticalOptions="Center" />
-                    <Picker x:Name="pickerStatus" Grid.Column="1" FontSize="17" TextColor="{DynamicResource CorTexto}" />
+                    <Picker x:Name="pickerStatus" Grid.Column="1" FontSize="17" TextColor="{DynamicResource CorTexto}"
+                            SelectedIndexChanged="OnFiltroStatusAlterado" />
                 </Grid>
             </Border>
             <Border x:Name="botaoCalendario" Grid.Column="1" Style="{StaticResource CartaoBranco}" Padding="0" HeightRequest="54">
-                <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCalendario" /></Border.GestureRecognizers>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCalendario" />
+                </Border.GestureRecognizers>
                 <Label Text="📅  Calendário" FontSize="17" FontAttributes="Bold" TextColor="{DynamicResource CorPrimaria}"
                        HorizontalOptions="Center" VerticalOptions="Center" />
             </Border>
         </Grid>
 
-        <c:EmptyStateView x:Name="listaVazia" Grid.Row="1" Icone="📅" Titulo="Agendar um compromisso"
-                          Subtitulo="É super fácil organizar sua rotina de trabalho!" />
+        <!-- Lista de Compromissos ou Estado Vazio -->
+        <Grid Grid.Row="1">
+            <c:EmptyStateView x:Name="listaVazia" Icone="📅" Titulo="Agendar um compromisso"
+                              Subtitulo="É super fácil organizar sua rotina de trabalho!" />
 
-        <ScrollView x:Name="painelCalendario" Grid.Row="1" IsVisible="False">
-            <VerticalStackLayout Padding="16,0" Spacing="6">
-                <Grid ColumnDefinitions="*,Auto,Auto" Padding="4,6">
-                    <Label x:Name="lblMes" FontSize="18" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="‹" FontSize="32" TextColor="{DynamicResource CorCinza}" Margin="0,0,26,0" />
-                    <Label Grid.Column="2" Text="›" FontSize="32" TextColor="{DynamicResource CorCinza}" Margin="0,0,8,0" />
-                </Grid>
-                <Grid ColumnDefinitions="*,*,*,*,*,*,*" Margin="0,8,0,4">
-                    <Label Text="D" HorizontalOptions="Center" TextColor="#BDBDC8" />
-                    <Label Grid.Column="1" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
-                    <Label Grid.Column="2" Text="T" HorizontalOptions="Center" TextColor="#BDBDC8" />
-                    <Label Grid.Column="3" Text="Q" HorizontalOptions="Center" TextColor="#BDBDC8" />
-                    <Label Grid.Column="4" Text="Q" HorizontalOptions="Center" TextColor="#BDBDC8" />
-                    <Label Grid.Column="5" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
-                    <Label Grid.Column="6" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
-                </Grid>
-                <FlexLayout x:Name="diasMes" Wrap="Wrap" Direction="Row" />
-                <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" Margin="0,14,0,10" />
-                <Label x:Name="lblDia" Text="Hoje" FontSize="26" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="4,0" />
-                <Label Text="Nenhum compromisso nesta data." FontSize="16" TextColor="{DynamicResource CorCinza}" Margin="4,10" />
-            </VerticalStackLayout>
-        </ScrollView>
+            <ScrollView x:Name="painelListaCompromissos" IsVisible="False">
+                <VerticalStackLayout x:Name="containerCardsAgenda" Padding="16,4,16,20" Spacing="10" />
+            </ScrollView>
+
+            <!-- Painel de Calendário Mensal -->
+            <ScrollView x:Name="painelCalendario" IsVisible="False" BackgroundColor="{DynamicResource CorFundoPagina}">
+                <VerticalStackLayout Padding="16,0,16,20" Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto,Auto" Padding="4,6">
+                        <Label x:Name="lblMes" FontSize="18" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="‹" FontSize="32" TextColor="{DynamicResource CorCinza}" Margin="0,0,26,0">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnMesAnterior" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label Grid.Column="2" Text="›" FontSize="32" TextColor="{DynamicResource CorCinza}" Margin="0,0,8,0">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnProximoMes" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*,*,*,*,*,*" Margin="0,8,0,4">
+                        <Label Text="D" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                        <Label Grid.Column="1" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                        <Label Grid.Column="2" Text="T" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                        <Label Grid.Column="3" Text="Q" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                        <Label Grid.Column="4" Text="Q" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                        <Label Grid.Column="5" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                        <Label Grid.Column="6" Text="S" HorizontalOptions="Center" TextColor="#BDBDC8" />
+                    </Grid>
+                    <FlexLayout x:Name="diasMes" Wrap="Wrap" Direction="Row" />
+                    <BoxView HeightRequest="1" Color="{DynamicResource CorDivisor}" Margin="0,14,0,10" />
+                    <Label x:Name="lblDia" Text="Hoje" FontSize="26" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="4,0" />
+                    <VerticalStackLayout x:Name="listaCompromissosDia" Spacing="8" Margin="4,6" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Barra Inferior -->
         <Border Grid.Row="2" Style="{StaticResource BarraInferior}">
-            <Button Text="📅  novo compromisso" Style="{StaticResource BotaoPrincipal}" />
+            <Button Text="📅  novo compromisso" Style="{StaticResource BotaoPrincipal}" Clicked="OnAbrirNovoCompromisso" />
         </Border>
+
+        <!-- ========================================================= -->
+        <!-- 1. TELA PRINCIPAL: NOVO COMPROMISSO (TELA INTEIRA)        -->
+        <!-- ========================================================= -->
+        <Grid Grid.Row="0" Grid.RowSpan="3" x:Name="modalCompromisso" IsVisible="False"
+              BackgroundColor="{DynamicResource CorFundoPagina}" RowDefinitions="Auto,*,Auto">
+
+            <Grid Grid.Row="0" Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                <Label Text="✕" FontSize="26" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFecharModalCompromisso" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Compromisso" FontSize="19" FontAttributes="Bold"
+                       TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Grid.Column="2" Text="    " />
+            </Grid>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="16,8,16,24" Spacing="16">
+
+                    <!-- Selecione um status -->
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarStatusCompromisso" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <BoxView x:Name="barraCorStatusCompromisso" WidthRequest="3" HeightRequest="22" Color="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                            <Label x:Name="lblStatusCompromisso" Grid.Column="1" Text="Selecione um status" FontSize="16"
+                                   TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="˅" FontSize="18" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Descrição do compromisso -->
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="54">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtDescricaoCompromisso" Placeholder="Descrição do compromisso" PlaceholderColor="{DynamicResource CorCinza}"
+                               TextColor="{DynamicResource CorTexto}" VerticalOptions="Center"
+                               TextChanged="OnCampoCompromissoAlterado" />
+                    </Border>
+
+                    <!-- Data -->
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                            <Label Text="📅" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                            <Label Text="Data" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <DatePicker x:Name="pickerDataCompromisso"
+                                        Format="dd/MM/yyyy"
+                                        FontSize="16"
+                                        TextColor="{DynamicResource CorTexto}"
+                                        BackgroundColor="Transparent"
+                                        VerticalOptions="Center"
+                                        DateSelected="OnDataCompromissoSelecionada" />
+                            <Label Text="›" FontSize="22" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <!-- Dia inteiro -->
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,2">
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                            <Label Text="↻" FontSize="20" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                            <Label Text="Dia inteiro" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Switch x:Name="swDiaInteiro" Grid.Column="1" VerticalOptions="Center" Toggled="OnDiaInteiroToggled" />
+                    </Grid>
+
+                    <!-- Horário -->
+                    <Grid x:Name="linhaHorario" ColumnDefinitions="*,Auto" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbrirSubtelaHorario" />
+                        </Grid.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                            <Label Text="🕒" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                            <Label x:Name="lblHorarioCompromisso" Text="Horário" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border Grid.Column="1" WidthRequest="26" HeightRequest="26" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="13" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Lembrete -->
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbrirSheetLembrete" />
+                        </Grid.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                            <Label Text="🔔" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                            <Label x:Name="lblLembreteCompromisso" Text="Lembrete" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border Grid.Column="1" WidthRequest="26" HeightRequest="26" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="13" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Pedido -->
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarPedidoCompromisso" />
+                        </Grid.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                            <Label Text="📋" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                            <Label x:Name="lblPedidoCompromisso" Text="Pedido" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border Grid.Column="1" WidthRequest="26" HeightRequest="26" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="13" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Cliente -->
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarClienteCompromisso" />
+                        </Grid.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                            <Label Text="👤" FontSize="18" TextColor="{DynamicResource CorPrimaria}" VerticalOptions="Center" />
+                            <Label x:Name="lblClienteCompromisso" Text="Cliente" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Border Grid.Column="1" WidthRequest="26" HeightRequest="26" BackgroundColor="{DynamicResource CorBotaoPrincipal}" Stroke="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="13" />
+                            </Border.StrokeShape>
+                            <Label Text="+" TextColor="White" FontSize="17" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Seção Endereço -->
+                    <Label Text="Endereço" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,8,0,0" />
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,2">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbrirSubtelaEndereco" />
+                        </Grid.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Endereço do compromisso" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            <Label x:Name="lblResumoEndereco" Text="Nenhum endereço inserido ainda." FontSize="14" TextColor="{DynamicResource CorCinza}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="›" FontSize="22" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Seção Detalhes -->
+                    <Label Text="Detalhes" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" Margin="0,8,0,0" />
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarRepetirCompromisso" />
+                        </Grid.GestureRecognizers>
+                        <Label x:Name="lblRepetirCompromisso" Text="Repetir" FontSize="16" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="›" FontSize="22" TextColor="{DynamicResource CorCinza}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,8" HeightRequest="96">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Editor x:Name="txtAnotacoesCompromisso" Placeholder="Anotações" PlaceholderColor="{DynamicResource CorCinza}"
+                                TextColor="{DynamicResource CorTexto}" AutoSize="Disabled" />
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border Grid.Row="2" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="16,10,16,16">
+                <Button x:Name="btnSalvarCompromisso" Text="salvar compromisso" BackgroundColor="#DDD9EE" TextColor="White"
+                        FontSize="17" FontAttributes="Bold" CornerRadius="8" HeightRequest="52" Clicked="OnSalvarCompromisso" />
+            </Border>
+        </Grid>
+
+        <!-- ========================================================= -->
+        <!-- 2. SUBTELA: ESCOLHA POR PERÍODO OU HORA                   -->
+        <!-- ========================================================= -->
+        <Grid Grid.Row="0" Grid.RowSpan="3" x:Name="subtelaHorario" IsVisible="False"
+              BackgroundColor="{DynamicResource CorFundoPagina}" RowDefinitions="Auto,*,Auto">
+
+            <Grid Grid.Row="0" Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                <Label Text="‹" FontSize="32" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFecharSubtelaHorario" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Escolha por período ou hora" FontSize="18" FontAttributes="Bold"
+                       TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Grid.Column="2" Text="    " />
+            </Grid>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="18,8,18,24" Spacing="18">
+                    <Label Text="Você pode alterar esses horários nas configurações a qualquer momento."
+                           FontSize="15" TextColor="{DynamicResource CorTexto}" />
+
+                    <!-- Manhã -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarPeriodoManha" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radioManha" WidthRequest="24" HeightRequest="24" Stroke="{DynamicResource CorPrimaria}" StrokeThickness="1.5" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="pontoManha" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Manhã" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            <Label Text="entre 09:00 e 12:00" FontSize="14" TextColor="{DynamicResource CorCinza}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Tarde -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarPeriodoTarde" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radioTarde" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="pontoTarde" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Tarde" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            <Label Text="entre 13:00 e 18:00" FontSize="14" TextColor="{DynamicResource CorCinza}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Noite -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarPeriodoNoite" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radioNoite" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="pontoNoite" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Noite" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            <Label Text="entre 19:00 e 22:00" FontSize="14" TextColor="{DynamicResource CorCinza}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Horário comercial -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarPeriodoComercial" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radioComercial" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="pontoComercial" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Horário comercial" FontSize="16" TextColor="{DynamicResource CorTexto}" />
+                            <Label Text="entre 09:00 e 18:00" FontSize="14" TextColor="{DynamicResource CorCinza}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Personalizar horário -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSelecionarPeriodoPersonalizar" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radioPersonalizar" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5" VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="pontoPersonalizar" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <Label Grid.Column="1" Text="Personalizar horário" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Campos começa / termina -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Margin="0,4,0,0">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="começa" FontSize="13" TextColor="{DynamicResource CorCinza}" Margin="6,0" />
+                            <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="12,0" HeightRequest="48">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+                                <Entry x:Name="txtHoraComeca" Text="09:00" Placeholder="09:00" TextColor="{DynamicResource CorTexto}"
+                                       Keyboard="Numeric" MaxLength="5" VerticalOptions="Center" Focused="OnFocoHoraPersonalizada" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="termina" FontSize="13" TextColor="{DynamicResource CorCinza}" Margin="6,0" />
+                            <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="12,0" HeightRequest="48">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+                                <Entry x:Name="txtHoraTermina" Text="10:00" Placeholder="10:00" TextColor="{DynamicResource CorTexto}"
+                                       Keyboard="Numeric" MaxLength="5" VerticalOptions="Center" Focused="OnFocoHoraPersonalizada" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border Grid.Row="2" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="16,10,16,16">
+                <Button Text="adicionar horário" BackgroundColor="{DynamicResource CorBotaoPrincipal}" TextColor="White"
+                        FontSize="17" FontAttributes="Bold" CornerRadius="8" HeightRequest="52" Clicked="OnConfirmarHorario" />
+            </Border>
+        </Grid>
+
+        <!-- ========================================================= -->
+        <!-- 3. SUBTELA: ENDEREÇO DO COMPROMISSO                       -->
+        <!-- ========================================================= -->
+        <Grid Grid.Row="0" Grid.RowSpan="3" x:Name="subtelaEndereco" IsVisible="False"
+              BackgroundColor="{DynamicResource CorFundoPagina}" RowDefinitions="Auto,*,Auto">
+
+            <Grid Grid.Row="0" Padding="16,14" ColumnDefinitions="Auto,*,Auto">
+                <Label Text="‹" FontSize="32" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFecharSubtelaEndereco" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Label Grid.Column="1" Text="Endereço do compromisso" FontSize="18" FontAttributes="Bold"
+                       TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Label Grid.Column="2" Text="    " />
+            </Grid>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="16,10,16,24" Spacing="14">
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="52">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtCep" Placeholder="CEP" PlaceholderColor="{DynamicResource CorCinza}" TextColor="{DynamicResource CorTexto}"
+                               Keyboard="Numeric" MaxLength="9" VerticalOptions="Center"
+                               TextChanged="OnCepTextChanged" Completed="OnBuscarCepCompromisso" />
+                    </Border>
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="52">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtLogradouro" Placeholder="Logradouro (rua, avenida etc.)" PlaceholderColor="{DynamicResource CorCinza}" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Border>
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="52">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtNumero" Placeholder="Número" PlaceholderColor="{DynamicResource CorCinza}" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Border>
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="52">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtComplemento" Placeholder="Complemento (apto, casa etc.)" PlaceholderColor="{DynamicResource CorCinza}" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Border>
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="52">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtBairro" Placeholder="Bairro" PlaceholderColor="{DynamicResource CorCinza}" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Border>
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="52">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtCidade" Placeholder="Cidade" PlaceholderColor="{DynamicResource CorCinza}" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Border>
+                    <Border Stroke="#C9C7D4" StrokeThickness="1" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="14,0" HeightRequest="52">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtEstado" Placeholder="Estado" PlaceholderColor="{DynamicResource CorCinza}" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border Grid.Row="2" BackgroundColor="{DynamicResource CorFundoPagina}" Padding="16,10,16,16">
+                <Button Text="salvar endereço" BackgroundColor="{DynamicResource CorBotaoPrincipal}" TextColor="White"
+                        FontSize="17" FontAttributes="Bold" CornerRadius="8" HeightRequest="52" Clicked="OnSalvarEndereco" />
+            </Border>
+        </Grid>
+
+        <!-- ========================================================= -->
+        <!-- 4. BOTTOM SHEET: NOTIFICAÇÃO DE LEMBRETE                  -->
+        <!-- ========================================================= -->
+        <Grid Grid.Row="0" Grid.RowSpan="3" x:Name="sheetLembrete" IsVisible="False" BackgroundColor="#66000000">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnFecharSheetLembrete" />
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="Transparent" VerticalOptions="End" Padding="20,18,20,22">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20,20,0,0" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="✕" FontSize="22" TextColor="{DynamicResource CorCinza}" HorizontalOptions="End">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnFecharSheetLembrete" />
+                        </Label.GestureRecognizers>
+                    </Label>
+
+                    <Label Text="Quando você quer receber a notificação de lembrete?"
+                           FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource CorTexto}" />
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLembrete5Min" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radLemb5" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="ptLemb5" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <Label Grid.Column="1" Text="5 minutos antes" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLembrete15Min" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radLemb15" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="ptLemb15" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <Label Grid.Column="1" Text="15 minutos antes" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLembrete30Min" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radLemb30" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="ptLemb30" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <Label Grid.Column="1" Text="30 minutos antes" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLembrete1Hora" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radLemb1h" WidthRequest="24" HeightRequest="24" Stroke="{DynamicResource CorPrimaria}" StrokeThickness="1.5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="ptLemb1h" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <Label Grid.Column="1" Text="1 hora antes" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" Padding="0,4">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLembrete1Dia" />
+                        </Grid.GestureRecognizers>
+                        <Border x:Name="radLemb1d" WidthRequest="24" HeightRequest="24" Stroke="#B0AEBE" StrokeThickness="1.5">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border x:Name="ptLemb1d" IsVisible="False" WidthRequest="12" HeightRequest="12" BackgroundColor="{DynamicResource CorPrimaria}" Stroke="Transparent" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6" />
+                                </Border.StrokeShape>
+                            </Border>
+                        </Border>
+                        <Label Grid.Column="1" Text="1 dia antes" FontSize="16" TextColor="{DynamicResource CorTexto}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Margin="0,8,0,0">
+                        <Border BackgroundColor="{DynamicResource CorFundoPagina}" Stroke="{DynamicResource CorPrimaria}" StrokeThickness="1.2" HeightRequest="50">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLimparLembrete" />
+                            </Border.GestureRecognizers>
+                            <Label Text="limpar" FontSize="17" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <Button Grid.Column="1" Text="salvar" BackgroundColor="{DynamicResource CorBotaoPrincipal}" TextColor="White"
+                                FontSize="17" FontAttributes="Bold" CornerRadius="8" HeightRequest="50" Clicked="OnSalvarLembrete" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
     </Grid>
 </ContentPage>

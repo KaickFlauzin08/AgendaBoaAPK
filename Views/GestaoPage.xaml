@@ -1,34 +1,421 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:c="clr-namespace:AgendaBoaAPK.Controls"
              x:Class="AgendaBoaAPK.Views.GestaoPage"
              Title="Gestão"
-             BackgroundColor="{DynamicResource CorFundo}">
+             BackgroundColor="#F5F5F8">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="16">
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                <Border Style="{StaticResource CartaoBranco}" Padding="14,0">
-                    <HorizontalStackLayout Spacing="6">
-                        <Label Text="Você tá vendo:" VerticalOptions="Center" TextColor="{DynamicResource CorCinza}" />
-                        <Picker x:Name="pickerPeriodo" WidthRequest="170" TextColor="{DynamicResource CorTexto}" FontAttributes="Bold" />
-                    </HorizontalStackLayout>
+    <Grid>
+        <ScrollView x:Name="scrollGestao">
+            <VerticalStackLayout Padding="14,12,14,24" Spacing="14">
+
+                <!-- Barra Superior de Período + Botão de Filtro/Configuração -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Border BackgroundColor="White" Stroke="#DEDCE8" StrokeThickness="1" Padding="14,0" HeightRequest="54">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbrirMenuPeriodo" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                                <Label Text="Você tá vendo:" FontSize="15" TextColor="#6E6D7A" VerticalOptions="Center" />
+                                <Label x:Name="lblPeriodoAtual" Text="Mês atual" FontSize="15" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Label Grid.Column="1" Text="⌄" FontSize="20" TextColor="#3F3A96" VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1" BackgroundColor="#EFEDF9" Stroke="#3F3A96" StrokeThickness="1.2"
+                            WidthRequest="54" HeightRequest="54" Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAbrirMenuPeriodo" />
+                        </Border.GestureRecognizers>
+                        <Label Text="⚙" FontSize="22" TextColor="#3F3A96" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                </Grid>
+
+                <!-- 1. Receita x Custo -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Receita x Custo" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Receita x Custo: compara o valor total de pedidos/serviços com os custos do período." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" HeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoReceitaCusto" Text="📊" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheReceitaCusto" Text="" FontSize="13" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaReceitaCusto" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="1" Style="{StaticResource Cartao}" BackgroundColor="{DynamicResource CorPrimariaClara}"
-                        Stroke="{DynamicResource CorPrimaria}" WidthRequest="58" HeightRequest="58" Padding="0">
-                    <Label Text="⚙" FontSize="24" TextColor="{DynamicResource CorPrimaria}" HorizontalOptions="Center" VerticalOptions="Center" />
+
+                <!-- 2. Recebido x Custos pagos -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Recebido x Custos pagos" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Recebido x Custos pagos: compara o que entrou efetivamente com os custos quitados no período." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" HeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoRecebidoCustos" Text="📊" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheRecebidoCustos" Text="" FontSize="13" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaRecebidoCustos" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
                 </Border>
-            </Grid>
-            <c:ChartCard Titulo="Receita x Custo" />
-            <c:ChartCard Titulo="Recebido x Custos pagos" />
-            <c:ChartCard Titulo="Recebidos x Meios de pagamento" />
-            <c:ChartCard Titulo="Recebido x Em atraso" />
-            <c:ChartCard Titulo="Custos pagos" Icone="$" MostrarInfo="False" />
-            <c:ChartCard Titulo="Valores a receber X Custos previstos" />
-            <c:ChartCard Titulo="Top 5 melhores clientes" Subtitulo="Baseado em pedidos concluídos" />
-            <c:ChartCard Titulo="Clientes novos" />
-            <c:ChartCard Titulo="Clientes novos x Origem" />
-        </VerticalStackLayout>
-    </ScrollView>
+
+                <!-- 3. Recebidos x Meios de pagamento -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Recebidos x Meios de pagamento" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Recebidos x Meios de pagamento: separa os valores recebidos por forma de pagamento." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" HeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoMeiosPagamento" Text="📊" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheMeiosPagamento" Text="" FontSize="13" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaMeiosPagamento" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 4. Recebido x Em atraso -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Recebido x Em atraso" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Recebido x Em atraso: compara valores recebidos com pendências ou valores em atraso." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" HeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoRecebidoAtraso" Text="📊" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheRecebidoAtraso" Text="" FontSize="13" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaRecebidoAtraso" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 5. Custos pagos -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Custos pagos" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" />
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" HeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoCustosPagos" Text="$" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheCustosPagos" Text="" FontSize="13" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaCustosPagos" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 6. Valores a receber X Custos previstos -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Valores a receber X Custos previstos" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Valores a receber X Custos previstos: compara entradas pendentes com despesas previstas." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" HeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoAReceberPrevistos" Text="📊" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheAReceberPrevistos" Text="" FontSize="13" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaAReceberPrevistos" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 7. Top 5 melhores clientes -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Top 5 melhores clientes" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" />
+                                <Label Text="Baseado em pedidos concluídos" FontSize="13" TextColor="#6E6D7A" />
+                            </VerticalStackLayout>
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1" VerticalOptions="Start">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Top 5 melhores clientes: lista os clientes com maior valor em pedidos concluídos." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" MinimumHeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoTopClientes" Text="📊" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheTopClientes" Text="" FontSize="13" FontAttributes="Bold" TextColor="#1F1E2C" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaTopClientes" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 8. Clientes novos -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Clientes novos" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Clientes novos: quantidade de novos clientes cadastrados no período." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+
+                        <Border BackgroundColor="White" Stroke="Transparent" HeightRequest="145" Padding="6,4">
+                            <Grid RowDefinitions="*,Auto" ColumnDefinitions="24,*">
+                                <Grid Grid.Row="0" Grid.Column="0" RowDefinitions="*,Auto,*">
+                                    <Label Grid.Row="0" x:Name="lblEixoTopoClientes" Text="1" FontSize="12" TextColor="#6E6D7A" />
+                                    <Label Grid.Row="2" Text="0" FontSize="12" TextColor="#6E6D7A" VerticalOptions="End" />
+                                </Grid>
+                                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="Transparent" Stroke="Transparent"
+                                        StrokeShape="RoundRectangle 0" Padding="0">
+                                    <Grid>
+                                        <BoxView HeightRequest="1" Color="#E6E5EE" VerticalOptions="End" />
+                                        <BoxView x:Name="barraClientesNovos" WidthRequest="24" HeightRequest="0" BackgroundColor="#B59B2A"
+                                                 HorizontalOptions="Center" VerticalOptions="End" />
+                                    </Grid>
+                                </Border>
+                                <Label Grid.Row="1" Grid.Column="1" x:Name="lblEixoBaseClientes" Text="D.1" FontSize="12" TextColor="#1F1E2C"
+                                       HorizontalOptions="Center" Margin="0,4,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="4" Color="#B59B2A" VerticalOptions="Center" />
+                                <Label x:Name="lblDataReferenciaClientes" Text="01/12/2026" FontSize="15" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                            <Label Grid.Column="1" x:Name="lblVariacaoClientesNovos" Text="+0" FontSize="15" TextColor="#1F1E2C" VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 9. Clientes novos x Origem -->
+                <Border BackgroundColor="White" Stroke="#E6E5EE" StrokeThickness="1" Padding="16">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Clientes novos x Origem" FontSize="17" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                            <Border Grid.Column="1" WidthRequest="22" HeightRequest="22" Stroke="#B8B6C6" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="11" />
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnInfoCard" CommandParameter="Clientes novos x Origem: agrupa os novos clientes por canal ou origem de captação." />
+                                </Border.GestureRecognizers>
+                                <Label Text="i" FontSize="12" TextColor="#B8B6C6" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                        </Grid>
+                        <Border BackgroundColor="#F3F3F6" Stroke="Transparent" HeightRequest="130" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6">
+                                <Label x:Name="lblGraficoClientesOrigem" Text="📊" FontSize="44" TextColor="#C4C3CE" HorizontalOptions="Center" />
+                                <Label x:Name="lblDetalheClientesOrigem" Text="" FontSize="13" FontAttributes="Bold" TextColor="#3F3A96" HorizontalOptions="Center" HorizontalTextAlignment="Center" IsVisible="False" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Label x:Name="lblLegendaClientesOrigem" Text="Nenhuma informação disponível" FontSize="14" TextColor="#6E6D7A" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Menu Suspenso: "Que período você quer ver?" -->
+        <Grid x:Name="overlayPeriodo" IsVisible="False" BackgroundColor="#33000000">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnFecharMenuPeriodo" />
+            </Grid.GestureRecognizers>
+
+            <Border BackgroundColor="White" Stroke="#DEDCE8" StrokeThickness="1"
+                    HorizontalOptions="Start" VerticalOptions="Start"
+                    Margin="14,68,0,0" WidthRequest="310" Padding="0,10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto" Padding="18,8,18,12">
+                        <Label Text="Que período você quer ver?" FontSize="16" FontAttributes="Bold" TextColor="#1F1E2C" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="⌃" FontSize="18" TextColor="#3F3A96" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Border x:Name="itemPeriodoHoje" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Hoje" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodoHoje" Text="Hoje" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodoMesAtual" BackgroundColor="#EFEDF9" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Mês atual" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodoMesAtual" Text="Mês atual" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodoMesPassado" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Mês passado" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodoMesPassado" Text="Mês passado" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodo30Dias" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Últimos 30 dias" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodo30Dias" Text="Últimos 30 dias" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodo3Meses" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Últimos 3 meses" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodo3Meses" Text="Últimos 3 meses" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodoProximos3" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Próximos 3 meses" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodoProximos3" Text="Próximos 3 meses" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodoEsteAno" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Este ano" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodoEsteAno" Text="Este ano" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodoAnoPassado" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Ano passado" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodoAnoPassado" Text="Ano passado" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+
+                    <Border x:Name="itemPeriodoMesEspecifico" BackgroundColor="Transparent" Stroke="Transparent" Padding="18,12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnEscolherPeriodo" CommandParameter="Selecionar mês específico" />
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblPeriodoMesEspecifico" Text="Selecionar mês específico" FontSize="15" TextColor="#1F1E2C" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
 </ContentPage>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AgendaBoaAPK.Views.LancamentosStatusPage"
+             Title="Lancamentos"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="48,*,48" Padding="14,12">
+            <Label Grid.Column="0" Text="‹" FontSize="30" TextColor="#2C2B3A"
+                   HorizontalOptions="Center" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVoltarClicked" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label x:Name="lblTituloTopo" Grid.Column="1" Text="Recebido" FontSize="18"
+                   FontAttributes="Bold" TextColor="#3A3599"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+
+        <Grid Grid.Row="1" Padding="18,8,18,12">
+
+            <VerticalStackLayout x:Name="layoutVazio" Spacing="14"
+                                 VerticalOptions="Center" HorizontalOptions="Center"
+                                 Padding="20,0">
+                <Border WidthRequest="140" HeightRequest="140" BackgroundColor="#EFEFF4"
+                        Stroke="Transparent" HorizontalOptions="Center">
+                    <Border.StrokeShape>
+                        <Ellipse />
+                    </Border.StrokeShape>
+                    <Label Text="$" FontSize="68" TextColor="#A9A8B5"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <Label x:Name="lblTituloVazio" Text="Nenhum lançamento encontrado"
+                       FontSize="18" FontAttributes="Bold" TextColor="#1F1E2C"
+                       HorizontalTextAlignment="Center" />
+
+                <Label x:Name="lblSubtituloVazio" Text="Comece lançando um valor."
+                       FontSize="15" TextColor="#6E6D7A"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="layoutPreenchido" Spacing="14" IsVisible="False">
+                <Border BackgroundColor="White" Stroke="#3A3599" StrokeThickness="1.2"
+                        HeightRequest="48" Padding="12,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFiltroOrdemDetalhesClicked" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"
+                          HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Grid.Column="0" Text="≡" FontSize="18" TextColor="#3A3599"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="filtro, ordem e detalhes" FontSize="15"
+                               FontAttributes="Bold" TextColor="#3A3599"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <CollectionView x:Name="cvLancamentos" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout Spacing="8" Margin="0,4,0,10">
+                                <Label Text="{Binding GrupoData}" FontSize="18" FontAttributes="Bold"
+                                       TextColor="#1F1E2C" Margin="2,2,0,2" />
+
+                                <Border BackgroundColor="#F7F7FA" Stroke="#E6E5EE" StrokeThickness="1"
+                                        Padding="14,12">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnItemLancamentoTapped"
+                                                            CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+                                        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                                               Text="{Binding NomePrincipal}" FontSize="16"
+                                               FontAttributes="Bold" TextColor="#1F1E2C" />
+
+                                        <Label Grid.Row="1" Grid.Column="0" Text="Valor:" FontSize="15"
+                                               TextColor="#2C2B3A" VerticalOptions="Center" />
+
+                                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding ValorFormatado}"
+                                               FontSize="15" FontAttributes="Bold" TextColor="#1F1E2C"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="10" Padding="18,6,18,18" BackgroundColor="White">
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="6">
+                <Label Text="Total:" FontSize="16" FontAttributes="Bold" TextColor="#3A3599" />
+                <Label x:Name="lblTotal" Text="R$ 0,00" FontSize="16" FontAttributes="Bold"
+                       TextColor="#3A3599" />
+            </HorizontalStackLayout>
+
+            <Button x:Name="btnAcaoPrincipal" Text="lançar recebimento" FontSize="16"
+                    FontAttributes="Bold" TextColor="White" BackgroundColor="#3A3599"
+                    CornerRadius="10" HeightRequest="52" Clicked="OnAcaoPrincipalClicked" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
