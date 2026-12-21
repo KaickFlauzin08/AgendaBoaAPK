@@ -12,10 +12,9 @@ public static class DocumentoPdf
     private const float LarguraPg = 595f, AlturaPg = 842f, Margem = 48f, TopoPg = 40f;
 
     // largura de cada caractere (Helvetica), em milésimos do tamanho da letra
-    private static readonly int[] LarguraNormal = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,556,222,556,333,1000,556,556,333,1000,667,333,1000,556,611,556,556,222,222,333,333,350,556,1000,333,1000,500,333,944,556,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500 };
-    private static readonly int[] LarguraNegrito = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,556,278,556,500,1000,556,556,333,1000,667,333,1000,556,611,556,556,278,278,500,500,350,556,1000,333,1000,556,333,944,556,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556 };
+    private static readonly int[] LarguraNormal = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 556, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 556, 611, 556, 556, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 556, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500 };
+    private static readonly int[] LarguraNegrito = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 556, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 556, 611, 556, 556, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 556, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556 };
 
-    // ---- cores (vêm do DocTema, o mesmo da prévia na tela) no formato do PDF: "r g b" de 0 a 1
     private static string Cor(string hex)
     {
         hex = hex.TrimStart('#');
@@ -56,7 +55,6 @@ public static class DocumentoPdf
         return sb.ToString();
     }
 
-    // Corta o texto com "..." se não couber na largura
     private static string Cortar(string t, float max, float tam, bool neg)
     {
         if (Largura(t, tam, neg) <= max) return t;
@@ -78,7 +76,6 @@ public static class DocumentoPdf
         return linhas;
     }
 
-    // Mantém só as primeiras "maximo" linhas; a última termina com "..." se o texto continuava
     private static List<string> Limitar(List<string> linhas, int maximo, float max, float tam, bool neg)
     {
         if (linhas.Count <= maximo) return linhas;
@@ -87,37 +84,121 @@ public static class DocumentoPdf
         return r;
     }
 
-    // ------------------------------------------------------------------
-    // Logo (PNG ou JPG) -> imagem que o PDF entende
-    // ------------------------------------------------------------------
     private class ImagemPdf
     {
         public int W, H;
-        public byte[] Dados = Array.Empty<byte>();   // JPG: o próprio arquivo. PNG: pixels RGB comprimidos
+        public byte[] Dados = Array.Empty<byte>();
         public bool Jpeg;
-        public bool Cinza;                           // JPG em tons de cinza
-        public byte[]? Alpha;                        // transparência (comprimida), se a logo tiver
+        public bool Cinza;
+        public byte[]? Alpha;
     }
 
-    // Procura a logo nos arquivos do app (Resources/Raw/logo.png, logo.jpg ou logo.jpeg).
-    // Se não achar, devolve null e o documento sai sem logo.
+    private static byte[]? LerStream(Stream? stream)
+    {
+        if (stream is null) return null;
+        using var ms = new MemoryStream();
+        stream.CopyTo(ms);
+        return ms.Length > 0 ? ms.ToArray() : null;
+    }
+
     public static async Task<byte[]?> CarregarLogoAsync()
     {
-        foreach (var nome in new[] { "logo.png", "logo.jpg", "logo.jpeg" })
+        string[] nomes =
+        [
+            "logo_denilson.jpg",
+            "logo_denilson.jpeg",
+            "logo_denilson.png",
+            "logo.jpg",
+            "logo.jpeg",
+            "logo.png"
+        ];
+
+        string[] caminhos =
+        [
+            ..nomes,
+            ..nomes.Select(n => $"Images/{n}"),
+            ..nomes.Select(n => $"Resources/Images/{n}"),
+            ..nomes.Select(n => $"drawable/{Path.GetFileNameWithoutExtension(n).ToLowerInvariant()}{Path.GetExtension(n).ToLowerInvariant()}")
+        ];
+
+        foreach (var caminho in caminhos)
         {
             try
             {
-                using var arquivo = await FileSystem.OpenAppPackageFileAsync(nome);
-                using var memoria = new MemoryStream();
-                await arquivo.CopyToAsync(memoria);
-                if (memoria.Length > 0) return memoria.ToArray();
+                using var arquivo = await FileSystem.OpenAppPackageFileAsync(caminho);
+                var bytes = LerStream(arquivo);
+                if (bytes is not null) return bytes;
             }
-            catch
+            catch { }
+        }
+
+#if ANDROID
+        try
+        {
+            var ctx = Android.App.Application.Context;
+            var assets = ctx.Assets;
+            if (assets is not null)
             {
-                // esse nome não existe: tenta o próximo
+                foreach (var caminho in caminhos)
+                {
+                    try
+                    {
+                        using var s = assets.Open(caminho);
+                        var bytes = LerStream(s);
+                        if (bytes is not null) return bytes;
+                    }
+                    catch { }
+                }
+            }
+
+            foreach (var nome in nomes)
+            {
+                var resName = Path.GetFileNameWithoutExtension(nome).ToLowerInvariant();
+                var resId = ctx.Resources?.GetIdentifier(resName, "drawable", ctx.PackageName) ?? 0;
+                if (resId != 0)
+                {
+                    using var s = ctx.Resources?.OpenRawResource(resId);
+                    var bytes = LerStream(s);
+                    if (bytes is not null) return bytes;
+                }
             }
         }
+        catch { }
+#endif
+
+        foreach (var nome in nomes)
+        {
+            foreach (var pasta in new[] { AppContext.BaseDirectory, Path.Combine(AppContext.BaseDirectory, "Resources", "Images") })
+            {
+                try
+                {
+                    var full = Path.Combine(pasta, nome);
+                    if (File.Exists(full))
+                    {
+                        var bytes = await File.ReadAllBytesAsync(full);
+                        if (bytes.Length > 0) return bytes;
+                    }
+                }
+                catch { }
+            }
+        }
+
         return null;
+    }
+
+    private static byte[]? ResolverLogo(DocumentoModel d)
+    {
+        if (d.Logo is { Length: > 0 })
+            return d.Logo;
+
+        try
+        {
+            return Task.Run(CarregarLogoAsync).GetAwaiter().GetResult();
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private static ImagemPdf? LerImagem(byte[]? b)
@@ -128,14 +209,10 @@ public static class DocumentoPdf
             if (b[0] == 0xFF && b[1] == 0xD8) return LerJpeg(b);
             if (b[0] == 0x89 && b[1] == 0x50 && b[2] == 0x4E && b[3] == 0x47) return LerPng(b);
         }
-        catch
-        {
-            // arquivo estranho: gera o PDF sem a logo em vez de dar erro
-        }
+        catch { }
         return null;
     }
 
-    // JPG entra no PDF do jeito que está; só preciso ler largura e altura
     private static ImagemPdf? LerJpeg(byte[] b)
     {
         int i = 2;
@@ -152,7 +229,7 @@ public static class DocumentoPdf
                 int largura = (b[i + 7] << 8) | b[i + 8];
                 int componentes = b[i + 9];
                 if (largura <= 0 || altura <= 0) return null;
-                if (componentes != 1 && componentes != 3) return null;   // CMYK não
+                if (componentes != 1 && componentes != 3) return null;
                 return new ImagemPdf { W = largura, H = altura, Dados = b, Jpeg = true, Cinza = componentes == 1 };
             }
             i += 2 + tamanho;
@@ -175,8 +252,6 @@ public static class DocumentoPdf
         return saida.ToArray();
     }
 
-    // PNG: abre os pedaços do arquivo, descomprime, desfaz os filtros e separa cor e transparência.
-    // Se a imagem for muito grande, reduz (a logo aparece pequena no papel).
     private static ImagemPdf? LerPng(byte[] b)
     {
         int pos = 8, w = 0, h = 0, bits = 0, tipo = 0, entrelacado = 0;
@@ -203,7 +278,7 @@ public static class DocumentoPdf
             else if (nome == "IDAT") idat.Write(b, dados, tam);
             else if (nome == "IEND") break;
 
-            pos = dados + tam + 4;   // +4 = CRC do pedaço
+            pos = dados + tam + 4;
         }
 
         if (entrelacado != 0 || (bits != 8 && bits != 16) || w <= 0 || h <= 0) return null;
@@ -211,13 +286,12 @@ public static class DocumentoPdf
         int canais = tipo switch { 0 => 1, 2 => 3, 3 => 1, 4 => 2, 6 => 4, _ => 0 };
         if (canais == 0 || (tipo == 3 && (bits != 8 || plte.Length < 3))) return null;
 
-        int bpc = bits / 8;              // bytes por canal
-        int bpp = canais * bpc;          // bytes por pixel
-        int stride = w * bpp;            // bytes de pixels por linha
-        int linhaTotal = stride + 1;     // + 1 byte do tipo de filtro
-        if ((long)h * linhaTotal > 80_000_000) return null;   // imagem gigante demais para um celular
+        int bpc = bits / 8;
+        int bpp = canais * bpc;
+        int stride = w * bpp;
+        int linhaTotal = stride + 1;
+        if ((long)h * linhaTotal > 80_000_000) return null;
 
-        // descomprime tudo para um vetor só (linha = 1 byte de filtro + pixels)
         var img = new byte[h * linhaTotal];
         idat.Position = 0;
         using (var z = new ZLibStream(idat, CompressionMode.Decompress))
@@ -232,7 +306,6 @@ public static class DocumentoPdf
             if (lido < img.Length) return null;
         }
 
-        // desfaz os filtros no próprio vetor (cada linha depende da anterior)
         for (int y = 0; y < h; y++)
         {
             int filtro = img[y * linhaTotal];
@@ -255,7 +328,6 @@ public static class DocumentoPdf
             }
         }
 
-        // reduz se passar de 700 px, juntando blocos de f x f pixels
         int f = 1;
         while (Math.Max(w, h) / f > 700) f++;
         int nw = w / f, nh = h / f;
@@ -302,7 +374,6 @@ public static class DocumentoPdf
                                     break;
                                 }
                         }
-                        // a média é ponderada pela transparência para as bordas não ficarem sujas
                         sr += r * al; sg += g * al; sb += bl * al; sa += al;
                         qtd++;
                     }
@@ -326,9 +397,6 @@ public static class DocumentoPdf
         return new ImagemPdf { W = nw, H = nh, Dados = Comprimir(cores), Alpha = temAlfa ? Comprimir(alfa) : null };
     }
 
-    // ------------------------------------------------------------------
-    // Guarda os desenhos de cada página
-    // ------------------------------------------------------------------
     private class Escritor
     {
         public readonly List<StringBuilder> Paginas = new();
@@ -339,7 +407,6 @@ public static class DocumentoPdf
 
         public void Nova() { Atual = new StringBuilder(); Paginas.Add(Atual); Y = TopoPg; }
 
-        // Se não couber, começa outra página e devolve true
         public bool Garantir(float altura)
         {
             if (Y + altura > AlturaPg - Margem - 24) { Nova(); return true; }
@@ -349,7 +416,6 @@ public static class DocumentoPdf
         public void Retangulo(float x, float topo, float w, float h, string cor)
             => Atual.Append($"{cor} rg {N(x)} {N(AlturaPg - topo - h)} {N(w)} {N(h)} re f\n");
 
-        // Retângulo com cantos arredondados (raio r)
         public void Arredondado(float x, float topo, float w, float h, float r, string cor)
         {
             float y = AlturaPg - topo - h;
@@ -381,11 +447,10 @@ public static class DocumentoPdf
     public static byte[] Gerar(DocumentoModel d)
     {
         var e = new Escritor();
-        var imagem = LerImagem(d.Logo);
+        var imagem = LerImagem(ResolverLogo(d));
         float x0 = Margem, x1 = LarguraPg - Margem, larg = x1 - x0;
-        float xi = x0 + 10, xd = x1 - 10;     // texto das tabelas começa/termina 10 pt para dentro
+        float xi = x0 + 10, xd = x1 - 10;
 
-        // ---- topo: logo à esquerda, data de emissão à direita
         const float caixaLogo = 46f;
         if (imagem is not null)
         {
@@ -396,7 +461,6 @@ public static class DocumentoPdf
         e.TextoDireita(d.Data, x1, e.Y + 28, 12, true, CTexto);
         e.Y += caixaLogo + 16;
 
-        // ---- faixa do título (tipo do documento + número em uma "pílula" branca)
         e.Arredondado(x0, e.Y, larg, 38, 7, CPrincipal);
         e.Texto(Cortar(d.Tipo, 300, 16, true), x0 + 16, e.Y + 24, 16, true, CBranco);
         if (!string.IsNullOrWhiteSpace(d.Codigo))
@@ -408,7 +472,6 @@ public static class DocumentoPdf
         }
         e.Y += 38 + 24;
 
-        // título de seção: texto colorido + filete com um pedaço mais grosso no começo
         void Secao(string titulo)
         {
             e.Garantir(70);
@@ -418,7 +481,6 @@ public static class DocumentoPdf
             e.Y += 28;
         }
 
-        // barra com os títulos das colunas (guardo as colunas para repetir se a tabela mudar de página)
         (string t, float x, bool dir)[] colunasAtuais = Array.Empty<(string, float, bool)>();
         void Cabecalho((string t, float x, bool dir)[] colunas)
         {
@@ -434,7 +496,6 @@ public static class DocumentoPdf
 
         if (d.EhRecibo)
         {
-            // ---- declaração
             var declLinhas = Limitar(Quebrar(d.Declaracao, larg - 20, 11f, false), 6, larg - 20, 11f, false);
             float alturaDecl = declLinhas.Count * 16;
             e.Garantir(alturaDecl + 80);
@@ -443,7 +504,6 @@ public static class DocumentoPdf
                 e.Texto(declLinhas[k], xi, e.Y + 12 + k * 16, 11f, false, CTexto);
             e.Y += alturaDecl + 16;
 
-            // ---- valor recebido (à direita, mesmo estilo do quadro de totais)
             e.Garantir(70);
             const float largValor = 230f;
             float xv = x1 - largValor;
@@ -453,7 +513,6 @@ public static class DocumentoPdf
             e.TextoDireita(DocumentoModel.Moeda(d.Total), x1 - 18, e.Y + 26.5f, 12, true, CBranco);
             e.Y += 44 + 24;
 
-            // ---- pagamento
             var meiosRecibo = string.IsNullOrWhiteSpace(d.MeiosPagamento) ? "Dinheiro." : d.MeiosPagamento;
             var blocosRecibo = new List<(string rotulo, List<string> linhas)>
             {
@@ -483,7 +542,6 @@ public static class DocumentoPdf
         }
         else
         {
-            // ---- serviços
             Secao("Serviços");
             Cabecalho(new[] { ("Descrição", xi, false), ("Preço", xd, true) });
             if (d.Servicos.Count == 0)
@@ -511,7 +569,6 @@ public static class DocumentoPdf
             }
             e.Y += 14;
 
-            // ---- peças
             Secao("Peças");
             float cDesc = xi, cUn = xi + 120, cPrecoUn = xi + 232, cMedida = xi + 332, cQtd = xi + 392;
             Cabecalho(new[]
@@ -548,7 +605,6 @@ public static class DocumentoPdf
             }
             e.Y += 16;
 
-            // ---- quadro de totais (à direita)
             e.Garantir(96);
             const float largCartao = 230f;
             float xt = x1 - largCartao;
@@ -562,7 +618,6 @@ public static class DocumentoPdf
             e.TextoDireita(DocumentoModel.Moeda(d.Total), x1 - 18, e.Y + 68.5f, 12, true, CBranco);
             e.Y += 86 + 24;
 
-            // ---- pagamento
             Secao("Pagamento");
             if (!string.IsNullOrWhiteSpace(d.MeiosPagamento))
             {
@@ -578,14 +633,12 @@ public static class DocumentoPdf
             e.Y += 18;
         }
 
-        // ---- data e assinatura
         e.Garantir(80);
         e.TextoCentro(d.Data, LarguraPg / 2f, e.Y + 8, 8.5f, true, CTexto);
         e.Y += 44;
         e.Linha(LarguraPg / 2f - 130, e.Y, LarguraPg / 2f + 130, e.Y, 0.6f, CSuave);
         e.TextoCentro("Assinatura", LarguraPg / 2f, e.Y + 12, 7.5f, false, CSuave);
 
-        // ---- rodapé em todas as páginas: nome do documento e "Página x/y"
         for (int i = 0; i < e.Paginas.Count; i++)
         {
             e.Atual = e.Paginas[i];
@@ -597,10 +650,8 @@ public static class DocumentoPdf
         return Montar(e.Paginas, imagem);
     }
 
-    // Monta o arquivo PDF (objetos + tabela de posições)
     private static byte[] Montar(List<StringBuilder> paginas, ImagemPdf? imagem)
     {
-        // objetos 1 a 4: catálogo, páginas e as duas fontes; depois a logo (1 ou 2 objetos); depois 2 por página
         int extra = imagem is null ? 0 : (imagem.Alpha is null ? 1 : 2);
         int total = 4 + extra + paginas.Count * 2;
         var posicoes = new int[total + 1];
